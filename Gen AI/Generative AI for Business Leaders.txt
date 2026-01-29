@@ -1,0 +1,58 @@
+Generative AI for Business Leaders
+-----------------------------------------------------
+ai modules
+1>Predictive Ai
+2> Genreative ai linke image ,text,data its fine tune model
+
+
+---------------------------------------------------------------
+ 
+Gen ai building blocks ---->
+ 
+        The building blocks of generative AI refer to the essential components—both conceptual and technical—that are used to design, train, and deploy generative models.  
+
+
+-----------------------------------------------------------------------------
+ 
+gen ai product google --->
+
+1 . Consumer --> chat app (gemini app +google Ai studio) 
+2 . Enterprices --> Vertex AI + Vertex AI Agent Builder
+		1) control our data
+		2) security
+
+
+
+#######################################################################
+Vertex AI Agent Builder
+
+3 keys -1) search (google search engine)
+	2) Recommendations 
+	3) Agents
+
+
+Search
+
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------Foundation Models
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Text  -- > Understand and generate natural language
+code  -- > generate and auto-complete code
+Image -- > generate,edit nd undaestaing image
+Dialogue -- undusatnd and genrete spoken
+Audio @ Video --> better understand music and video
+
+
+
+PaLM model --> language model
+Gemini  --> muti-modal model
+Chirp -->Chirp for Speech to Text Speech to Text
+
+ 
+
+
+
+
+
+

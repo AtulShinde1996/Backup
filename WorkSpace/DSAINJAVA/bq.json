@@ -1,0 +1,28 @@
+{
+  "BigQuery Schema": [
+    {
+      "name": "employee_id",
+      "type": "INTEGER"
+    },
+    {
+      "name": "name",
+      "type": "STRING"
+    },
+    {
+      "name": "department",
+      "type": "STRING"
+    },
+    {
+      "name": "job_title",
+      "type": "STRING"
+    },
+    {
+      "name": "salary",
+      "type": "INTEGER"
+    },
+    {
+      "name": "hire_date",
+      "type": "DATE"
+    }
+  ]
+}

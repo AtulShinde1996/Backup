@@ -1,0 +1,33 @@
+CSV Handling Approaches
+-----------------------------------------------------------------------------------
+You can work with CSV in two ways:
+
+A. Core Java (No external library)
+
+Good for simple files.
+
+B. Using Libraries
+
+Best for real-world projects.
+
+OpenCSV
+
+Apache Commons CSV
+
+Jackson CSV Module (for large files or mapping to objects)
+
+--------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------
+
+OPEN CSV
+
+-------------------------------------------------------------------------------------
+| Feature          | Description                             |   |
+| ---------------- | --------------------------------------- | - |
+| CSVWriter        | Simplifies writing CSV rows             |   |
+| CSVReader        | Reads CSV row-by-row                    |   |
+| Bean Mapping     | Automatically convert CSV to POJO       |   |
+| Custom separator | Change comma to `;` or `                | ` |
+| Quotes handling  | Solves issues with commas inside values |   |
+
+------------------------------------------------------------------------------------

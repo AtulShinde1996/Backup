@@ -1,0 +1,221 @@
+🔵 ObjectInputStream — Full Explanation
+
+ObjectInputStream is a Java class used to read serialized objects from a file, network stream, or any input stream.
+
+It is the opposite of:
+
+✔ ObjectOutputStream (used for writing objects)
+---------------------------------------------------------------------------------------------------------------------------------
+
+🎯 Purpose
+
+It is used for Deserialization:
+
+👉 Convert binary data (bytes) stored in a .ser file back into a Java object.
+
+⭐ Basic Internal Workflow
+
+Object was serialized earlier by ObjectOutputStream
+
+The data is stored in a .ser file (binary format)
+
+ObjectInputStream reads that data
+
+Converts it back into a fully usable Java object
+---------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------------
+
+Important Methods of ObjectInputStream
+✔ 1. readObject()
+
+Reads one serialized object.
+
+Object obj = ois.readObject();
+
+
+⚠ Must be type-casted.
+
+✔ 2. readInt()
+
+Reads primitive values serialized by writeInt().
+
+✔ 3. readBoolean()
+
+Reads boolean values.
+
+✔ 4. readLong()
+
+Reads long values.
+
+✔ 5. readUTF()
+
+Reads UTF string written by writeUTF().
+
+✔ 6. close()
+
+Closes the stream.
+
+
+---------------------------------------------------------------------------------------------
+
+⭐ What Happens Internally? (Important)
+
+During deserialization:
+
+ObjectInputStream reads binary stream header
+
+Reads class metadata (name, fields, types)
+
+Creates object instance using special method bypassing constructor
+(Constructor does NOT run)
+
+Sets field values using internal mechanisms
+
+Returns the object
+
+--------------------------------------------------------------------------------------------------
+
+🧠 Common Exceptions
+❌ ClassNotFoundException
+
+Happens when reading a class not available on classpath.
+
+❌ InvalidClassException
+
+serialVersionUID mismatch.
+
+❌ StreamCorruptedException
+
+File corrupted or written incorrectly (often due to append problem).
+
+❌ EOFException
+
+End of file reached while reading multiple objects.
+
+🟦 When to Use ObjectInputStream?
+
+✔ Reading Object from .ser files
+✔ Client-Server object transfer
+✔ Storing objects permanently
+✔ Reading List, Set, Map from file
+✔ Restoring game state
+✔ Desktop applications (Employee data, Student data, Inventory system etc.)
+
+🟪 What Cannot Be Read by ObjectInputStream
+
+❌ Non-serializable objects
+❌ Objects containing non-serializable fields (unless marked transient)
+❌ Database connections
+❌ Threads
+❌ Sockets
+❌ Locks
+
+
+
+
+==============================================================================================================
+=============================================================================================================
+=============================================================================================================
+⭐ ObjectOutputStream – Full Details (Java)
+
+ObjectOutputStream is a class in Java used to serialize Java objects into a binary format so they can be written to a file, network socket, or memory stream.
+
+It belongs to the package:
+
+java.io.ObjectOutputStream
+
+🔥 What ObjectOutputStream Does
+
+It converts a Java object into a byte stream.
+
+✔ Converts object → bytes (serialization)
+✔ Writes objects to files or networks
+✔ Supports writing multiple objects
+✔ Supports custom serialization using writeObject()
+✔ Works only with classes that implement Serializable
+🧠 Important: Serialization Rules
+
+A class must implement:
+
+implements Serializable
+
+
+If not → NotSerializableException.
+---------------------------------------------------------------------------------------
+| Method                        | Description                                                     |
+| ----------------------------- | --------------------------------------------------------------- |
+| **writeObject(Object obj)**   | Serializes and writes an object                                 |
+| **writeInt(int val)**         | Writes an int in binary                                         |
+| **writeUTF(String str)**      | Writes a string in UTF-8                                        |
+| **writeBoolean(boolean val)** | Writes a boolean value                                          |
+| **reset()**                   | Replaces the handle table → useful when writing updated objects |
+| **close()**                   | Closes the stream                                               |
+| **flush()**                   | Ensures data is written out                                     |
+
+
+----------------------------------------------------------------------------------==========----------------
+
+Notes:-
+🧨 Appending data warning
+
+If you want to append data using:
+
+new FileOutputStream(path, true)
+
+
+then ObjectOutputStream creates extra stream headers →
+❌ which corrupts the file.
+
+✔ FIX: Use custom ObjectOutputStream without header:
+
+class AppendableObjectOutputStream extends ObjectOutputStream {
+    public AppendableObjectOutputStream(OutputStream out) throws IOException {
+        super(out);
+    }
+    @Override
+    protected void writeStreamHeader() {}
+}
+-----------------------------------------------------------------------------------
+| Constructor                            | Description                          |
+| -------------------------------------- | ------------------------------------ |
+| `ObjectOutputStream(OutputStream out)` | Writes a header & initializes stream |
+| `protected ObjectOutputStream()`       | For subclasses                       |
+-----------------------------------------------------------------------------------------
+
+
+
+💡 When You Need ObjectOutputStream
+
+✔ Save object state
+✔ Transfer object on network
+✔ Store list/map/set
+✔ Save game state
+✔ Save student/employee/transaction data
+✔ Caching objects
+
+🎁 Advanced Feature: writeReplace()
+
+You can control serialization:
+
+private Object writeReplace() {
+    return new AnotherObject();
+}
+--------------------------------------------------------------
+📝 Internal Working (simple explanation)
+
+Writes stream header
+
+Converts object → binary form
+
+Uses object handle table so same object is not serialized twice
+
+Writes metadata (class name, field types)
+
+Writes actual field values
+
+💬 If you want, I can also give:
+
+✔ ObjectInputStream complete explanation
+✔ Diagram of serialization process
+✔ Real-world interview questions
+✔ Common errors like InvalidClassException, NotSerializableException

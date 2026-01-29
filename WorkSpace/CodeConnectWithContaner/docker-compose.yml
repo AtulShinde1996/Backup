@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  bootapp:
+    build:
+      context: .
+    container_name: springbootapp
+    ports:
+      - "8080:8080"
+    networks:
+      - my-net
+
+  db:
+    image: mysql:8.0
+    container_name: custom-mysql-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: springdb
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_USER: springuser
+      MYSQL_PASSWORD: springpass
+    networks:
+      - my-net
+
+networks:
+  my-net:

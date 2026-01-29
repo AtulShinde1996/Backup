@@ -1,0 +1,27 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.User;
+import com.example.demo.serviceImpl.OrderRepository;
+
+@Service
+public class OrderService {
+
+	@Autowired
+	OrderRepository repo;
+	
+	public User newUsercreation(User user) {
+		// TODO Auto-generated method stub
+		return repo.save(user);
+	}
+
+	public List<User> listOfOrder() {
+		// TODO Auto-generated method stub
+		return repo.findAll();
+	}
+
+}

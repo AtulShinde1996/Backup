@@ -1,0 +1,40 @@
+Programs use byte streams to perform input and output of 8-bit bytes. 
+All byte stream classes are descended from InputStream and OutputStream.
+
+There are many byte stream classes. To demonstrate how byte streams work,
+we'll focus on the file I/O byte streams, FileInputStream and FileOutputStream.
+Other kinds of byte streams are used in much the same way;
+they differ mainly in the way they are constructed.
+
+Absolutely! Let’s break down FileInputStream in detail—it’s one of the core classes for binary file reading in Java. I’ll cover its purpose, constructors, methods, examples, and best practices.
+================================================================================================
+
+FileInputStream
+
+1️⃣ Overview
+
+Package: java.io
+
+Purpose: Reads raw bytes from a file. Used for binary data like images, videos, audio, or any file where text encoding is irrelevant.
+
+Superclass: InputStream
+----------------------------------------------------------------------------------
+| Constructor                             | Description                                                       |
+| --------------------------------------- | ----------------------------------------------------------------- |
+| `FileInputStream(File file)`            | Creates a stream to read from the specified `File` object.        |
+| `FileInputStream(String name)`          | Creates a stream to read from the file with the specified path.   |
+| `FileInputStream(FileDescriptor fdObj)` | Creates a stream using an existing `FileDescriptor`. Rarely used. |
+
+--------------------------------------------------------------------------------------------
+
+| Method                                 | Description                                                                       |
+| -------------------------------------- | --------------------------------------------------------------------------------- |
+| `int read()`                           | Reads **one byte** and returns it as an integer (0–255). Returns `-1` at EOF.     |
+| `int read(byte[] b)`                   | Reads up to `b.length` bytes into the array and returns the number of bytes read. |
+| `int read(byte[] b, int off, int len)` | Reads up to `len` bytes into array `b` starting at offset `off`.                  |
+| `long skip(long n)`                    | Skips `n` bytes in the stream.                                                    |
+| `int available()`                      | Returns the number of bytes **ready to read** without blocking.                   |
+| `void close()`                         | Closes the stream. Should always be used (try-with-resources is recommended).     |
+-------------------------------------------------------------------------------------------
+
+

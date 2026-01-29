@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<list key="EGit.KnownHosts">
+		<item value="git.eclipse.org"/>
+		<item value="github.com"/>
+		<item value="bitbucket.org"/>
+	</list>
+	<list key="RepositorySelectionPage.UsedUris">
+		<item value="https://github.com/https://github.com/AtulShinde1996/story.git"/>
+	</list>
+	<list key="CommitDialog.authorValues">
+		<item value="Atul Shinde &lt;atulshinde3847@gmail.com&gt;"/>
+	</list>
+	<list key="CommitDialog.committerValues">
+		<item value="Atul Shinde &lt;atulshinde3847@gmail.com&gt;"/>
+	</list>
+	<section name="org.eclipse.egit.ui.internal.staging.StagingView">
+		<item key="MAIN_SASH_FORM_ORIENTATION_VERTICAL" value="false"/>
+		<item key="HORIZONTAL_SASH_FORM_WEIGHT" value="500,500"/>
+		<item key="STAGING_SASH_FORM_WEIGHT" value="500,500"/>
+		<item key="sortItemState" value="false"/>
+	</section>
+	<section name="GitCommitMessageComponent">
+		<list key="D:\WorkSpace\Story\.git">
+			<item value="false"/>
+			<item value="Atul Shinde &lt;atulshinde3847@gmail.com&gt;"/>
+			<item value="# WARNING: head commit changed in the meantime&#x0D;&#x0A;&#x0D;&#x0A;new complex story "/>
+			<item value="Atul Shinde &lt;atulshinde3847@gmail.com&gt;"/>
+			<item value="1396995edcb52e0390284be7ddaa058f63c06091"/>
+			<item value="0"/>
+			<item value="false"/>
+			<item value=""/>
+		</list>
+	</section>
+	<section name="FetchGerritChangePage">
+	</section>
+</section>

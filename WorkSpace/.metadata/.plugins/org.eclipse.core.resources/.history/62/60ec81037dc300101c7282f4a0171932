@@ -1,0 +1,31 @@
+package Real_Time_Order_Processing_Queue;
+
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+
+public class OrderManagement {
+
+	
+	public static void main(String[] args) throws InterruptedException {
+		BlockingQueue<Order> queue = new LinkedBlockingQueue<>();
+		CountDownLatch latch=new CountDownLatch(1);
+		Thread producer=new Thread(()->{
+			new OrderProducer(queue, 20, latch);
+		});
+		producer.start();
+		latch.await();
+		ExecutorService service=Executors.newFixedThreadPool(3);
+		CountDownLatch latch1=new CountDownLatch(1);
+		queue.forEach(order->{
+			
+			service.submit(()->new OrderProcessor(latch1, order));
+		});
+		latch1.await();
+		service.shutdown();
+		System.out.println("All Orders Are complited ,,,");
+
+	}
+}

@@ -1,0 +1,8 @@
+    "parameters": {
+        "inputFilePattern": "gs://auto-test-etl/Crypto.csv",
+        "JSONPath": "gs://auto-test-etl/bigquery.json",
+        "outputTable": "rate-limiter-api-484305:Crypto.Crypto2025",
+        "bigQueryLoadingTemporaryDirectory": "gs://auto-test-etl",
+        "javascriptTextTransformGcsPath": "gs://auto-test-etl/udfcrypto.js",
+        "javascriptTextTransformFunctionName": "transform"
+    }

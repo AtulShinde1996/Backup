@@ -1,0 +1,42 @@
+package Real_Time_Order_Processing_Queue;
+
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
+
+public class OrderProducer implements Runnable {
+	private final BlockingQueue queue;
+	private final int maxOrder;
+	private CountDownLatch latch;
+
+
+	public OrderProducer(BlockingQueue queue, int maxOrder,CountDownLatch latch) {
+		super();
+		this.queue = new ArrayBlockingQueue<>(maxOrder);
+		this.maxOrder = maxOrder;
+		this.latch=latch;
+	}
+
+
+	@Override
+	public void run() {
+		try {
+			//Order order=new Order();
+				for(int i=0;i<=maxOrder;i++) {
+					
+				}
+			
+		} catch (Exception e) {
+			// TODO: handle exception
+		}finally {
+			try {
+				latch.await();
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		
+	}
+
+}

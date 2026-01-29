@@ -1,0 +1,22 @@
+package com.example.demo.entity;
+
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToOne;
+
+@Entity
+@Table(name="student_details")
+public class Student {
+
+	private int stuId;
+	
+	private String stuName;
+	
+	@OneToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "school_id")
+	private School school;
+	
+	@ManyToMany(fetch = FetchType.LAZY)
+	private Courses courses;
+}

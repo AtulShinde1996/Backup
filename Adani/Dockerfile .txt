@@ -1,0 +1,98 @@
+FROM php:8.3-fpm
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    git curl zip unzip nano gnupg \
+    libpng-dev libonig-dev libxml2-dev libzip-dev \
+    libjpeg-dev libfreetype6-dev libicu-dev libpq-dev \
+    && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd zip intl
+
+# Install Composer
+COPY --from=composer:2.6 /usr/bin/composer /usr/bin/composer
+
+# Install Node.js 22.16.0
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y nodejs \
+    && node -v && npm -v
+
+# Set working directory
+WORKDIR /var/www
+
+ARG CLOUDSQL_USERNAME
+ARG CLOUDSQL_PASSWORD
+ARG CLOUDSQL_DB_NAME
+ARG CLOUDSQL_HOST
+ARG DEV_APP_KEY
+ARG CLOUD_DEPLOY_SECRET
+ARG CLOUD_PRIVATE_BUCKET
+ARG CLOUD_MAIL_HOST
+ARG CLOUD_MAIL_PORT
+ARG CLOUD_MAIL_ENC_METHOD
+ARG CLOUD_MAIL_USERNAME
+ARG CLOUD_MAIL_PASSWORD
+
+RUN chown -R www-data:www-data /var/www \
+    && chmod -R 755 /var/www
+
+# Copy source code
+COPY --chown=www-data:www-data   app		/var/www/app
+COPY --chown=www-data:www-data   bootstrap	/var/www/bootstrap
+COPY --chown=www-data:www-data   config		/var/www/config
+COPY --chown=www-data:www-data   database	/var/www/database
+COPY --chown=www-data:www-data   public		/var/www/public
+COPY --chown=www-data:www-data   resources	/var/www/resources
+COPY --chown=www-data:www-data   routes		/var/www/routes
+COPY --chown=www-data:www-data   storage	/var/www/storage
+COPY --chown=www-data:www-data   tests		/var/www/tests
+COPY --chown=www-data:www-data   .env.gcloud		/var/www/.env
+COPY --chown=www-data:www-data   key.json		/var/www/auth-gcp-service.json
+COPY --chown=www-data:www-data \
+  composer.lock \
+  composer.json \
+  artisan \
+  package.json \
+  package-lock.json \
+  phpunit.xml \
+  postcss.config.js \
+  prettier.config.js \
+  tailwind.config.js \
+  tsconfig.json \
+  vite.config.js \
+  webpack.config.js \
+  webpack.vendors.js \
+  /var/www/
+
+RUN sed -i -r "s|DEV_APP_KEY|${DEV_APP_KEY}|g" /var/www/.env
+RUN sed -i -r "s|CLOUDSQL_USERNAME|${CLOUDSQL_USERNAME}|g" /var/www/.env
+RUN sed -i -r "s|CLOUDSQL_PASSWORD|${CLOUDSQL_PASSWORD}|g" /var/www/.env
+RUN sed -i -r "s|CLOUDSQL_DB_NAME|${CLOUDSQL_DB_NAME}|g" /var/www/.env
+RUN sed -i -r "s|CLOUDSQL_HOST|${CLOUDSQL_HOST}|g" /var/www/.env
+RUN sed -i -r "s|CLOUD_DEPLOY_SECRET|${CLOUD_DEPLOY_SECRET}|g" /var/www/.env
+RUN sed -i -r "s|CLOUD_PRIVATE_BUCKET|${CLOUD_PRIVATE_BUCKET}|g" /var/www/.env
+RUN sed -i -r "s|CLOUD_MAIL_HOST|${CLOUD_MAIL_HOST}|g" /var/www/.env
+RUN sed -i -r "s|CLOUD_MAIL_PORT|${CLOUD_MAIL_PORT}|g" /var/www/.env
+RUN sed -i -r "s|CLOUD_MAIL_ENC_METHOD|${CLOUD_MAIL_ENC_METHOD}|g" /var/www/.env
+RUN sed -i -r "s|CLOUD_MAIL_USERNAME|${CLOUD_MAIL_USERNAME}|g" /var/www/.env
+RUN sed -i "s|CLOUD_MAIL_PASSWORD|$(printf '%s' "$CLOUD_MAIL_PASSWORD" | sed -e 's/[\/&]/\\&/g')|g" /var/www/.env
+
+
+RUN echo "CLOUDSQL_HOST is: ${CLOUDSQL_HOST}"
+RUN echo "CLOUDSQL_DB_NAME is: ${CLOUDSQL_DB_NAME}"
+RUN echo "CLOUDSQL_USERNAME is: ${CLOUDSQL_USERNAME}"
+RUN echo "CLOUDSQL_PASSWORD is: ${CLOUDSQL_PASSWORD}"
+RUN echo "DEV_APP_KEY is: ${DEV_APP_KEY}"
+RUN echo "DEPLOY_SECRET is: ${CLOUD_DEPLOY_SECRET}"
+
+RUN cat /var/www/.env
+RUN cat /var/www/auth-gcp-service.json
+RUN composer install
+RUN ls -la && npm install
+RUN ls -la && npm run build:prod
+
+# Expose PHP-FPM port
+EXPOSE 8080
+
+CMD php -S 0.0.0.0:${PORT:-8080} -t public
+
+# # Configure a healthcheck to validate that everything is up&running
+# HEALTHCHECK --timeout=10s CMD curl --silent --fail http://127.0.0.1:9000/fpm-ping

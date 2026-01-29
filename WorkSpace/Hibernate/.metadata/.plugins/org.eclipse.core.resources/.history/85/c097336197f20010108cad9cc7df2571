@@ -1,0 +1,19 @@
+package com.example.demo.entity;
+
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="employee")
+public class Employee {
+
+	private int empId;
+	
+	private String empName;
+	
+	private String empMail;
+	
+	@Embedded
+	private Address address;
+}

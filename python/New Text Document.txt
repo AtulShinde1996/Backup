@@ -1,0 +1,164 @@
+✅ Python Learning Roadmap for Beginners
+1️⃣ Basics of Python (2–4 weeks)
+
+Learn the fundamentals first:
+
+What is Python & installation
+
+Variables & Data Types
+
+Input / Output
+
+Operators (Arithmetic, Logical, Comparison)
+
+Conditional Statements (if, elif, else)
+
+Loops (for & while)
+
+Functions
+
+Lists, Tuples, Sets, Dictionaries
+
+Strings & String methods
+
+Basic Error Handling (try / except)
+
+📌 Practice:
+Do small programs like:
+
+Calculator
+
+Number guessing game
+
+Palindrome checker
+
+Fibonacci series
+
+2️⃣ Problem-Solving & Logic Building
+
+Start solving easy coding problems on:
+
+HackerRank
+
+LeetCode (Easy)
+
+Codewars
+
+Kaggle (later for data)
+
+Practice daily 3–5 problems 💡
+
+3️⃣ File Handling & Modules
+
+Learn:
+
+Reading/writing files
+
+Python modules (math, random, datetime)
+
+Create your own modules
+
+4️⃣ Object-Oriented Programming (OOP)
+
+Important for professional work:
+
+Classes & Objects
+
+Constructor
+
+Inheritance
+
+Polymorphism
+
+Encapsulation
+
+5️⃣ Python Libraries (Choose your field)
+📊 If you want Data Science / AI
+
+Learn:
+
+NumPy
+
+Pandas
+
+Matplotlib / Seaborn
+
+Scikit-learn (ML basics)
+
+Jupyter Notebook
+
+🌐 If you want Web Development
+
+Learn:
+
+HTML, CSS, JavaScript basics
+
+Flask OR Django
+
+🤖 If you want Automation / Scripts
+
+Learn:
+
+os, subprocess, shutil
+
+Selenium (web automation)
+
+🕹 If you want Game Dev (Optional)
+
+Pygame
+
+6️⃣ Database Basics
+
+SQL (MySQL / SQLite)
+
+Python DB connection
+
+7️⃣ Build Projects
+
+This part is IMPORTANT ✅ to become confident
+
+Beginner projects:
+
+To-do app
+
+Weather app
+
+Quiz game
+
+Library management system
+
+Portfolio website using Flask
+
+Advanced projects:
+
+Chatbot
+
+Machine learning model
+
+E-commerce website (Django)
+
+Automation scripts (Email bot, File organizer)
+
+8️⃣ Git & Deployment
+
+Learn Git & GitHub
+
+Deploy projects on:
+
+Heroku / PythonAnywhere / Render / Vercel
+
+📚 Best Resources
+Purpose	Resource
+YouTube	Code with Harry, Programming with Mosh, TechWorld with Nana
+Practice	LeetCode, HackerRank
+Docs	Official Python Docs
+Books	Automate the Boring Stuff with Python
+🎯 Tips to Succeed
+
+Practice daily (even 1–2 hours)
+
+Do projects, not only theory
+
+Join coding communities
+
+Never stop building

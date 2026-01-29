@@ -1,0 +1,260 @@
+✅ Hibernate Learning Roadmap + Real-Time Use Cases
+1. ORM Basics & Hibernate Introduction
+What to Learn
+
+What is ORM?
+
+Why Hibernate?
+
+Hibernate vs JDBC
+
+Hibernate Architecture
+
+Hibernate Modules (Core, Validator, HQL, Search, Cache)
+
+Real-Time Example
+
+A banking application uses Hibernate as ORM to avoid writing SQL manually and map Java entities to database tables.
+--------------------------------------------------------------------------------------------------------------------
+
+2. Hibernate Configuration
+
+What to Learn
+
+hibernate.cfg.xml
+
+sessionFactory, session
+
+Database connection settings
+
+Mapping files
+
+Real-Time Example
+
+A Spring Boot microservice configures Hibernate to connect to MySQL using application properties.
+
+-----------------------------------------------------------------------------------------------------------------------
+
+3. Entity Mapping & Annotations
+What to Learn
+
+@Entity, @Id, @Table
+
+Column mapping @Column
+
+Data types
+
+Real-Time Example
+
+User Management System: User Java class mapped to users table.
+
+4. CRUD Operations (Basic)
+What to Learn
+
+save(), update(), delete(), get(), load()
+
+Transaction handling
+
+Real-Time Example
+
+E-commerce: add product ⇒ save(), update product ⇒ update()
+
+5. Relationships (Associations)
+What to Learn
+
+One-to-One @OneToOne
+
+One-to-Many @OneToMany
+
+Many-to-One @ManyToOne
+
+Many-to-Many @ManyToMany
+
+Real-Time Examples
+Relationship	Use Case
+One-to-One	User ↔ Profile
+One-to-Many	Customer → Orders
+Many-to-One	Many Orders belong to Single Customer
+Many-to-Many	Student ↔ Courses
+--------------------------------------------
+
+6. Fetch Types
+What to Learn
+
+FetchType.LAZY
+
+FetchType.EAGER
+
+Real-Time Example
+
+In an Order API:
+
+Load order details without loading all items ⇒ LAZY
+
+Load user with profile always ⇒ EAGER
+
+7. Cascade Types
+What to Learn
+
+CascadeType.ALL
+
+PERSIST, MERGE, REMOVE, REFRESH, DETACH
+
+Real-Time Example
+
+If you delete a Customer, delete their Orders automatically using:
+
+cascade = CascadeType.ALL
+
+8. Hibernate Query Language (HQL)
+What to Learn
+
+select, where, join
+
+Named Queries
+
+Aggregate functions
+
+Real-Time Example
+
+Fetch all employees in “IT” department:
+
+from Employee e where e.department = 'IT'
+
+9. Criteria API (Dynamic Queries)
+What to Learn
+
+CriteriaBuilder
+
+Predicates
+
+Projections
+
+Real-Time Example
+
+In Admin dashboards:
+
+Filter orders by status + date + customer dynamically
+
+10. Native SQL Queries
+What to Learn
+
+@NamedNativeQuery
+
+ResultSet mapping
+
+Real-Time Example
+
+Performance-heavy queries using DB indexes in productions.
+
+11. Inheritance Mapping
+What to Learn
+
+SINGLE_TABLE
+
+JOINED
+
+TABLE_PER_CLASS
+
+Real-Time Example
+
+Vehicle rental app:
+
+Base: Vehicle
+
+Subclasses: Car, Bike, Truck
+
+12. Transaction Management
+What to Learn
+
+ACID concept
+
+@Transactional
+
+Rollbacks
+
+Real-Time Example
+
+Payment gateway:
+
+Transaction must commit only after successful debit & order creation.
+
+13. Hibernate Validation
+What to Learn
+
+@NotNull, @Size, @Email
+
+Custom Validators
+
+Real-Time Example
+
+User registration:
+
+Validate email format
+
+Validate password length
+
+14. Lazy Initialization Problems
+What to Learn
+
+LazyInitializationException
+
+Open Session in View Pattern
+
+DTO based solutions
+
+Real-Time Example
+
+REST APIs returning JSON with nested entities cause lazy exceptions.
+
+15. Caching
+What to Learn
+
+Level 1 Cache
+
+Level 2 Cache (Ehcache, Hazelcast, Redis)
+
+Query Cache
+
+Real-Time Example
+
+Dashboard shows frequently accessed products → stored in L2 cache to reduce DB load.
+
+16. Batch Processing & Pagination
+What to Learn
+
+setFirstResult(), setMaxResults()
+
+JDBC batch size
+
+Real-Time Example
+
+Importing 50,000 customers from Excel in batches to reduce memory usage.
+
+17. Hibernate with Spring Boot
+What to Learn
+
+spring-boot-starter-data-jpa
+
+Repository pattern
+
+Service layer design
+
+Real-Time Example
+
+Microservices for Orders, Payments use Hibernate + JPA Repositories.
+
+18. Performance Tuning
+What to Learn
+
+N+1 Problem
+
+JOIN FETCH
+
+DTO Projections
+
+Cache strategies
+
+Real-Time Example
+
+Product page loads related images → avoid N+1 queries using fetch join.

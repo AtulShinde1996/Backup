@@ -1,0 +1,91 @@
+validation, and reporting.
+
+🚀 Complex Agile User Story — Employee Attendance & Salary Report System
+User Story
+
+As an HR Manager
+I want an automated Java system to track employee attendance from a CSV file, calculate salary based on working days, and generate a monthly summary report
+So that I can reduce manual work and ensure accurate payroll processing.
+
+✅ Detailed Acceptance Criteria
+1. Attendance Input Handling
+
+System must read employee attendance from a CSV file:
+empId, empName, presentDays, absentDays
+
+File must be validated:
+
+Missing headers → throw custom exception
+
+Negative days → invalid
+
+presentDays + absentDays must equal total working days
+
+2. Salary Calculation
+
+Each employee has:
+
+Basic salary
+
+Per-day salary = basicSalary / 30
+
+Salary formula:
+finalSalary = perDaySalary * presentDays
+
+3. Additional Features
+
+Calculate:
+
+Highest salary
+
+Lowest salary
+
+Average salary
+
+Top 3 employees by attendance
+
+Generate a monthly report (text file) containing:
+
+Employee details
+
+Attendance summary
+
+Final salary
+
+Analytics summary (avg/high/low salary)
+
+4. Error Handling
+
+If file path is wrong → show error
+
+If CSV format incorrect → show error
+
+If any employee has inconsistent data → skip that record & continue
+
+Log all errors into a separate file
+
+5. Technical Requirements
+
+Use:
+
+OOP (Employee class, AttendanceService, ReportService)
+
+Java Streams
+
+File Handling (try-with-resources mandatory)
+
+Custom Exceptions
+
+Interfaces for services
+
+Comparator, Collectors, Optional
+
+💡 Suggested Tasks (Sprint Breakdown)
+Task 1: Create Employee & Attendance models
+Task 2: Build CSV Reader using File I/O
+Task 3: Validate file & attendance rules
+Task 4: Implement salary calculation
+Task 5: Implement analytics using streams
+Task 6: Write final employee salary report to a text file
+Task 7: Write error logs
+Task 8: Create unit tests for salary logic

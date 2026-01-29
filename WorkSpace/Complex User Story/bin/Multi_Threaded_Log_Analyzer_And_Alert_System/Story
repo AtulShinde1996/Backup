@@ -1,0 +1,120 @@
+Title: Multi-Threaded Log Analyzer & Alert System in Java
+User Story
+
+As a developer,
+I want to build a Java-based multi-threaded log analyzer,
+so that the system can process large log files in parallel, detect errors/warnings, and trigger alerts automatically.
+
+🟩 Acceptance Criteria (Code-Oriented)
+✔ 1. Log Reading
+
+Java code must read log files continuously (like tail -f) using NIO FileChannel or BufferedReader.
+
+Code must detect new lines added to the log file.
+
+✔ 2. Multi-Threading
+
+Use ExecutorService or ThreadPoolExecutor with at least 4 threads.
+
+Producer thread reads log lines and puts them in a BlockingQueue.
+
+Consumer threads process the log lines in parallel.
+
+✔ 3. Pattern Detection
+
+Code must detect pattern keywords:
+
+"ERROR"
+
+"WARN"
+
+"EXCEPTION"
+
+Regex support required: Pattern + Matcher.
+
+✔ 4. Alert Generation
+
+If ERROR count > 10 per minute, alert must be printed to console.
+
+If log line contains "Exception", immediate alert should trigger.
+
+Alert message must contain:
+
+Timestamp
+
+Line number
+
+Log snippet
+
+✔ 5. Performance
+
+Must process 10,000+ lines per second.
+
+Must not block the main thread.
+
+✔ 6. Code Quality
+
+Java code must follow:
+
+Try-with-resources
+
+No shared mutable data without synchronization
+
+Logging using SLF4J or System.out
+
+🟧 Ready-to-Code Tasks (Developer Tasks)
+Task 1 — Implement Log Reader (Producer)
+
+Use RandomAccessFile to read file continuously (seek() + readLine()).
+
+On each new line → push to BlockingQueue<String>.
+
+Task 2 — Build Thread Pool (Consumers)
+
+Create:
+
+ExecutorService executor = Executors.newFixedThreadPool(4);
+
+
+Each worker thread:
+
+Takes line from queue
+
+Runs pattern matching
+
+Updates error counters
+
+Task 3 — Pattern Matching Engine
+
+Implement:
+
+Pattern errorPattern = Pattern.compile("(ERROR|WARN|EXCEPTION)");
+
+
+Match each log line.
+
+Task 4 — Alert Manager
+
+Track counts using AtomicInteger.
+
+If threshold exceeded → print alert.
+
+Task 5 — Integrate Everything
+
+Start producer thread
+
+Start consumer threads
+
+Run until program exit
+
+🟦 Definition of Done
+
+Java class compiles and runs.
+
+File reading works in real-time.
+
+Multi-threading functioning correctly (verified via logs).
+
+Alert printed when pattern found.
+
+No race conditions or deadlocks.

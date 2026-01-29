@@ -1,0 +1,37 @@
+✅ 1. Why FileChannel? (Benefits)
+
+Faster than FileInputStream/FileOutputStream
+
+Supports random access (read/write at any position)
+
+Supports lock(), transferTo(), transferFrom()
+
+Can map files to memory (super fast)
+
+Thread-safe for some operations
+
+
+--------------------------------------------------------------------------
+
+
+| Method              | Purpose              |
+| ------------------- | -------------------- |
+| `read(ByteBuffer)`  | Reads data           |
+| `write(ByteBuffer)` | Writes data          |
+| `position()`        | Get current position |
+| `position(long)`    | Set position         |
+| `size()`            | File size            |
+| `truncate(long)`    | Shrink file          |
+| `force(true)`       | Force write to disk  |
+| `map()`             | Memory-map           |
+
+---------------------------------------------------------------------------------
+
+
+📌 10. Real Project Use Cases
+✔ Large file processing (logs, CSV, images)
+✔ High-speed file copying
+✔ Read/Write at specific positions (random access)
+✔ Real-time streaming server
+✔ Memory-mapped database engines
+✔ Build your own custom file format reader

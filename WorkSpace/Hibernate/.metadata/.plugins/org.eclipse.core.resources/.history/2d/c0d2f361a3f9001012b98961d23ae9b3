@@ -1,0 +1,46 @@
+package com.example.demo.service;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entity.Product;
+
+import jakarta.persistence.EntityManager;
+import jakarta.validation.Valid;
+
+@Repository
+public class ProductServiceImpl implements ProductService{
+
+	private final EntityManager entityManager;
+	
+	
+	public ProductServiceImpl(EntityManager entityManager) {
+		super();
+		this.entityManager = entityManager;
+	}
+
+	// using hql
+	@Override
+    public Product addProduct(@Valid Product product) {
+        Session session = null;
+        Transaction txn = null;
+
+        try {
+            session = entityManager.unwrap(Session.class);
+            txn = session.beginTransaction();
+
+            session.persist(product); // ORM save
+            txn.commit();
+
+            return product;
+
+        } catch (Exception e) {
+            if (txn != null) txn.rollback();
+            throw e;
+        } finally {
+            if (session != null) session.close();
+        }
+    }
+
+}

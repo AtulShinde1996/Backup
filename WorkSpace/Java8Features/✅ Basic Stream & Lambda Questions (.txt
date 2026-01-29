@@ -1,0 +1,209 @@
+✅ Basic Stream & Lambda Questions (1–25)
+
+Convert a list of integers to a list of strings using Stream API.
+
+Convert a list of strings to uppercase.
+
+Filter even numbers from a list using streams.
+
+Find the first element from a list using Optional.
+
+Count how many strings start with a particular letter.
+
+Sort a list using Stream API.
+
+Remove null values from a list using streams.
+
+Remove empty strings from a list using streams.
+
+Sort a list of strings alphabetically.
+
+Concatenate a list of strings using Stream API.
+
+Check if any string in a list matches a given condition.
+
+Check if all elements in a list are greater than 10.
+
+Check if none of the strings contain digits.
+
+Convert a list to a comma-separated string using streams.
+
+Get distinct elements from a list of integers.
+
+Find the number of distinct elements in a list.
+
+Convert a list of integers to a set using Stream API.
+
+Convert a set to a list using Stream API.
+
+Convert an array to a stream and print elements.
+
+Convert stream to array using toArray().
+
+Convert list of integers to double list.
+
+Count the occurrences of a value in a list.
+
+Count total characters in a list of strings.
+
+Find strings whose length > 5.
+
+Filter names ending with a specific letter.
+
+✅ Intermediate Stream & Collectors Questions (26–50)
+
+Find duplicate elements in a list using streams.
+
+Find unique elements from a list.
+
+Sort numbers in descending order using streams.
+
+Sort strings by length.
+
+Get the top 5 largest numbers from a list.
+
+Get the bottom 3 smallest numbers from a list.
+
+Find max value in a list using Stream API.
+
+Find min value in a list using Stream API.
+
+Find second highest number in a list.
+
+Find second lowest number in a list.
+
+Merge two lists and remove duplicates.
+
+Find common elements from two lists.
+
+Find the difference between two lists.
+
+Find elements present only in list1 but not in list2.
+
+Find elements present in either list1 or list2 (union).
+
+Group list of strings by their length.
+
+Group employees by department.
+
+Find the average salary of employees using streams.
+
+Find total salary of employees using streams.
+
+Convert list of Employee to Map<id, name>.
+
+Convert list of Employee to Map<department, List<Employee>>.
+
+Convert map values to list using streams.
+
+Convert map keys to list using streams.
+
+Sort a map by its keys using Stream API.
+
+Sort a map by its values using Stream API.
+
+✅ Advanced Stream, Optional & Reduce Questions (51–75)
+
+Use reduce() to sum integers.
+
+Use reduce() to find the product of all numbers.
+
+Use reduce() to find the longest string in a list.
+
+Use reduce() to find the shortest string in a list.
+
+Use reduce() to concatenate all strings in a list.
+
+Use reduce() to find max value without using max().
+
+Use reduce() to find min value without using min().
+
+Use Optional to get employee with highest salary.
+
+Use Optional to handle null safely while getting salary.
+
+Avoid Optional.isPresent() and use functional methods.
+
+Use map() on Optional to extract employee name.
+
+Use flatMap() to flatten nested Optional.
+
+Demonstrate difference between map() and flatMap() on streams.
+
+Implement a custom reduce operation on a list of objects.
+
+Find total characters in a sentence using flatMap().
+
+Find duplicate characters in a string using streams.
+
+Partition numbers into even and odd using partitioningBy().
+
+Partition employees by salary > 50k.
+
+Convert list of lists into a single list using flatMap().
+
+Convert List<Employee> to List<String> (names) using map().
+
+Convert list of integers to one string using joining().
+
+Implement stream to check if a list is palindrome.
+
+Implement custom comparator using lambda expression.
+
+Sort employees by multiple fields using comparator chain.
+
+Find city-wise highest salary employee.
+
+✅ Parallel Streams, Concurrency & Performance (76–90)
+
+Implement parallelStream and measure time difference vs stream.
+
+Count the number of prime numbers using parallel streams.
+
+Calculate factorial using parallel reduce.
+
+Find sum of first 1M numbers using parallelStream.
+
+Process large dataset using parallel map.
+
+Compare sequential vs parallel sorting.
+
+Explain performance issues with parallelStream on small data.
+
+Demonstrate thread-safety issue when modifying list inside stream.
+
+Use parallel Stream to double each number in a list.
+
+Create custom ForkJoinPool for parallel streams.
+
+Run stream in parallel but maintain order using forEachOrdered().
+
+Convert parallel stream back to sequential stream.
+
+Show difference between forEach() and forEachOrdered() in parallel.
+
+Find CPU core count and use it to optimize parallel streams.
+
+Show why stateful lambda expressions are dangerous in parallel streams.
+
+✅ Functional Interfaces & Method References (91–100)
+
+Create a custom functional interface and use lambda to implement it.
+
+Use Predicate to filter values.
+
+Use Function to convert integer to string.
+
+Use Supplier to generate random numbers.
+
+Use Consumer to print list values.
+
+Use BiFunction to add two numbers.
+
+Use UnaryOperator to increment number by 1.
+
+Use BinaryOperator to multiply two integers.
+
+Use method reference to call static method.
+
+Use constructor reference to create an object using streams.

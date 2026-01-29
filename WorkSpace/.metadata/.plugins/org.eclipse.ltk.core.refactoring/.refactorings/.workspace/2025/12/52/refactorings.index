@@ -1,0 +1,8 @@
+1766386896560	Delete resource 'JWT_Refresh_RoleBase_Auth'
+1766386929919	Copy Project 'Spring_Security_JWT'
+1766466760204	Copy Project 'Spring_Security_JWT_Refresh_token'
+1766649163400	Delete resource 'Spring_Security_JWT'
+1766649271115	Delete resource 'Spring_Security_JWT_Refresh_token'
+1766649280477	Delete resource 'Spring_Security_JWT_RSAkeys_Cookies'
+1766650375154	Rename Java project 'Spring_Security_JWT-0.0.1-SNAPSHOT'
+1766650408277	Rename Java project 'Spring_Security_JWT-TRUNK'

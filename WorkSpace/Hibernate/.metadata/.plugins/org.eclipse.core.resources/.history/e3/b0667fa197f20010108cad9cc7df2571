@@ -1,0 +1,72 @@
+package com.example.demo.entity;
+
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="employee")
+public class Employee {
+
+	private int empId;
+	
+	private String empName;
+	
+	private String empMail;
+	
+	@Embedded
+	private Address address;
+
+	public Employee() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	public Employee(int empId, String empName, String empMail, Address address) {
+		super();
+		this.empId = empId;
+		this.empName = empName;
+		this.empMail = empMail;
+		this.address = address;
+	}
+
+	public int getEmpId() {
+		return empId;
+	}
+
+	public void setEmpId(int empId) {
+		this.empId = empId;
+	}
+
+	public String getEmpName() {
+		return empName;
+	}
+
+	public void setEmpName(String empName) {
+		this.empName = empName;
+	}
+
+	public String getEmpMail() {
+		return empMail;
+	}
+
+	public void setEmpMail(String empMail) {
+		this.empMail = empMail;
+	}
+
+	public Address getAddress() {
+		return address;
+	}
+
+	public void setAddress(Address address) {
+		this.address = address;
+	}
+
+	@Override
+	public String toString() {
+		return "Employee [empId=" + empId + ", empName=" + empName + ", empMail=" + empMail + ", address=" + address
+				+ "]";
+	}
+	
+	
+}

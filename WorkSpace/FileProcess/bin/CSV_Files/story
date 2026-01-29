@@ -1,0 +1,16 @@
+✅ 2. Intermediate Agile User Story (CSV Processing in Java)
+User Story
+
+As a data analyst,
+I want a Java utility that reads a CSV file and converts each row into a Java object,
+so that I can easily process and analyse structured data.
+
+Acceptance Criteria
+
+The system must read a CSV using OpenCSV.
+
+Each record should map to a Java POJO (e.g., Employee class).
+
+Invalid or empty rows should be skipped with a warning log.
+
+The system must print the list of objects.

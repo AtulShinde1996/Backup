@@ -1,0 +1,59 @@
+Docker networking commands and use
+
+->docker network create -d bridge networkName   [create network bridge]
+
+docker run --name my-mysql \
+	--network=network name \
+  -e MYSQL_ROOT_PASSWORD=rootpassword \
+  -e MYSQL_USER=springuser \
+  -e MYSQL_PASSWORD=springpass \
+  -e MYSQL_DATABASE=springdb \
+  -p 3306:3306 \
+  -d mysql:8.0
+------------------------------------------------------------------------------------------
+MySQL images
+
+docker run --name my-mysql \
+  -e MYSQL_ROOT_PASSWORD=rootpassword \
+  -e MYSQL_USER=springuser \
+  -e MYSQL_PASSWORD=springpass \
+  -e MYSQL_DATABASE=springdb \
+  -p 3306:3306 \
+  -d mysql:8.0
+
+
+inside the contener or asscess the container
+docker exec -it my-mysql mysql -u youruser -p
+-------------------------------------------------------------------------------------------
+
+###### create new Database in container #######
+
+&& ERROR facing---->   ERROR 1045 (28000): Access denied for user 'springuser'@'%' (using password: YES) &&
+
+[Solution]   
+
+step-1  login root -----  docker exec -it my-mysql mysql -u root -p rootpassword
+step -2  Grant springuser the permissions you want   ----   GRANT ALL PRIVILEGES ON *.* TO 'springuser'@'%' WITH GRANT OPTION;
+                                                     ----    FLUSH PRIVILEGES;
+
+step-3  Exit root, reconnect as springuser      ---- eixt
+step 4   loging main user -----    docker exec -it my-mysql mysql -u springuser -p springpass
+
+
+----------------------------------------------------------------------------------------------------------------------------
+ docker run -d -p 8080:8080 \
+ --name springapp-connect-mysqlcontainer \
+ my--network my-net \
+bootappconnectmysqlcontainer
+
+
+
+--------------------------------------------------------------------------------------------------------------------------
+Drivers---->
+
+	bridge --> Bridge networks are commonly used when your application runs in a container that needs to communicate with other containers on the same host.
+	host   -->  use the host's networking directly.
+	overlay   -->  Overlay networks connect multiple Docker daemons together and enable Swarm services and containers to communicate across nodes.
+
+
+

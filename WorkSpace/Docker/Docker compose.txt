@@ -1,0 +1,35 @@
+Docker compose 
+
+--------------------------------------------------------------------------------------------------------
+it is tool to connect multiple container with the help of ymal file
+compose handel the manage service,network,volumes
+
+----------------------------------------------------------------------------------------------------
+
+Command--->
+
+docker compose up -d = start
+docker compose down =stop 
+docker compose 
+
+
+
+-----------------------------------------------------------------------------------------
+watch --->
+
+	watch is keyword use in compose.yml file to help dynamically code update without restart application,
+	it sync local code to container 
+
+	
+	Use watch
+	Add watch sections to one or more services in compose.yaml.
+	Run docker compose up --watch to build and launch a Compose project and start the file watch mode.
+	Edit service source files using your preferred IDE or editor.
+
+
+actions --->
+	sync --->Compose makes sure any changes made to files on your host automatically match with the corresponding files
+	REBUILD ---> Compose automatically builds a new image with BuildKit and replaces the running service container
+		    [docker compose up --build <svc>.]
+	Sync + Restart --->  Compose synchronizes your changes with the service containers and restarts them.
+

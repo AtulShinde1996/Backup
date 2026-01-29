@@ -1,0 +1,9 @@
+dmz-saarthi-prod-->
+
+project number.  - 989330821736
+project id      -  corp-services-dmz-saarthi-prod
+-------------------------------------------------------------------------------------------------
+
+saarthi-prod --> 
+project number .- 470760559467
+project id   - corp-services-saarthi-prod

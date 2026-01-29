@@ -1,0 +1,5 @@
+package Real_Time_Order_Processing_Queue;
+
+public class Order {
+
+}

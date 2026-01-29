@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy package &apos;Multi_Threaded_Log_Analyzer_And_Alert_System&apos; to &apos;Story/src&apos;&#x0D;&#x0A;- Original project: &apos;Complex User Story&apos;&#x0D;&#x0A;- Destination element: &apos;Story/src&apos;&#x0D;&#x0A;- Original element: &apos;Complex User Story/src/Multi_Threaded_Log_Analyzer_And_Alert_System&apos;" description="Copy package" destination="=Story/src" element1="/src&lt;Multi_Threaded_Log_Analyzer_And_Alert_System" flags="589830" fragments="1" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyPackages" stamp="1766651480771" version="1.0"/>
+</session>

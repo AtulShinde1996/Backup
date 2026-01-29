@@ -1,0 +1,482 @@
+✅ 1. What is ORM?
+
+ORM (Object Relational Mapping) is a technique that maps Java objects to database tables and vice-versa, so you don't need to write SQL manually for basic operations.
+
+ORM will automatically:
+
+Map class → table
+
+Map fields → columns
+
+Convert objects to SQL and back
+
+
+✅ 2. Why Hibernate?
+
+Hibernate is the most popular ORM framework that solves pain points of JDBC.
+
+Benefits
+
+✔ No need to write repetitive SQL
+✔ Saves time by auto generating SQL
+✔ DB independent (switch MySQL to Postgres easily)
+✔ Provides caching → improves performance
+✔ Provides transaction support
+✔ Supports relationships (OneToMany, etc.)
+
+
+
+✅ 4. Hibernate Architecture
+
+Hibernate architecture contains major components that work together:
+
+Application
+     ↓
+SessionFactory → creates Sessions
+Session → interacts with DB
+Transaction → handles commit/rollback
+Dialect → converts SQL for specific DB
+JDBC/Database → actual DB layer
+
+==============================================================================================
+==============================================================================================
+
+Hibernate Configuration  :-
+
+=================================================================================================
+✅ What is Hibernate Configuration?
+
+Hibernate configuration is the process of providing Hibernate with:
+
+1 .Database connection information
+
+2 .Dialect (DB type)
+
+3 .Entity class mappings
+
+4 .Hibernate settings (SQL logging, DDL, caching, etc.)
+
+
+📌 Common Configuration Properties:-
+
+| Property                        | Purpose                           |
+| ------------------------------- | --------------------------------- |
+| `hibernate.connection.url`      | DB URL                            |
+| `hibernate.connection.username` | DB user                           |
+| `hibernate.connection.password` | DB password                       |
+| `hibernate.dialect`             | SQL dialect (MySQL, Oracle, etc.) |
+| `hibernate.hbm2ddl.auto`        | Schema generation                 |
+| `show_sql`                      | Prints SQL to console             |
+
+
+
+ 3 configuration styles:-
+ 
+ ✔ 1) XML Configuration (hibernate.cfg.xml)
+
+       Traditionally used before Spring Boot.
+       
+ ✔ 2) Properties File Configuration (hibernate.properties)
+
+       Useful for simple standalone applications.  
+       
+✔ 3) Annotation-Based Config (Spring Boot)
+
+	In Spring Boot, Hibernate config goes into application.properties  
+	
+	
+====	====================================================================================
+	
+🔷 1. SessionFactory (Heavyweight Object) :-
+=====================================================================================
+✅ What it is
+
+SessionFactory is a factory class that creates Session objects.
+
+🧠 Key Points
+
+Created once per application (or per DB)
+
+Thread-safe
+
+Heavy object because it:
+✔ Reads Hibernate configurations
+✔ Creates connection pool
+✔ Initializes ORM metadata
+
+🏗 Lifetime
+
+Created at app startup → destroyed at app shutdown.
+
+🏢 Real-Time Example
+
+In a Spring Boot microservice:
+
+One database = one SessionFactory
+
+Used by 1000s of requests
+
+So it is like a hotel:
+
+Hotel = SessionFactory
+
+Rooms = Session objects given to customers
+----------------------------------------------------------------
+
+What does “SessionFactory is a factory class” mean?
+
+When we say:
+
+“SessionFactory is a factory class”
+
+We mean:
+
+✔ It creates objects of type Session
+✔ It manages the lifecycle of Session objects
+✔ It hides the complexity of creating Sessions
+
+This follows a well-known design pattern called the Factory Design Pattern.
+
+===========================================================================
+
+🔷 2. Session (Lightweight Object):-
+
+===========================================================================
+✅ What it is
+
+Session is a single-threaded object used to interact with the database.
+
+🧠 Key Responsibilities
+
+CRUD operations (save, update, delete)
+
+Transaction support
+
+Query execution (HQL/Criteria)
+
+First-level cache
+
+🏗 Lifetime
+
+Short-living, created when you need DB operations.
+
+🔁 Used per:
+
+One request
+
+One unit of work
+
+One transaction
+
+🏢 Real-Time Example
+
+When user clicks “place order” → create Session → begin transaction → save order → commit → close session.
+
+So Session is like a hotel room given to one customer for temporary use.
+
+========================================================================================
+=======================================================================================
+
+Database connection settings:-
+
+======================================================================================
+tell Hibernate how to connect to your database:
+
+✔ DB driver
+✔ DB URL
+✔ Username & password
+✔ Dialect
+
+These can be provided in:
+
+hibernate.cfg.xml
+
+hibernate.properties
+
+application.properties (Spring Boot)
+
+
+🔧 Core Database Settings (Common for all DBs):-
+
+| Setting                             | Purpose                     |
+| ----------------------------------- | --------------------------- |
+| `hibernate.connection.driver_class` | JDBC driver class           |
+| `hibernate.connection.url`          | Database URL                |
+| `hibernate.connection.username`     | Database user               |
+| `hibernate.connection.password`     | Database password           |
+| `hibernate.dialect`                 | SQL dialect for specific DB |
+| `hibernate.hbm2ddl.auto`            | Schema generation strategy  |
+| `hibernate.show_sql`                | Shows SQL in console        |
+
+
+========================================================================================
+=======================================================================================
+
+Entity Mapping & Annotations :=
+
+=========================================================================================
+
+Entity mapping is the process of linking a Java class to a database table and its fields to table columns.
+
+Java class → Table
+
+Java field → Column
+
+----------------------------------------------------------------------------------------
+Essential Annotations:-
+
+| Annotation                      | Purpose                                     |
+| ------------------------------- | ------------------------------------------- |
+| `@Entity`                       | Marks a class as a Hibernate entity (table) |
+| `@Table(name="table_name")`     | Specifies the table name (optional)         |
+| `@Id`                           | Marks the primary key of the table          |
+| `@GeneratedValue(strategy=...)` | Auto-generates primary key values           |
+| `@Column(name="column_name")`   | Maps field to table column                  |
+| `@Transient`                    | Field not persisted in DB                   |
+
+
+-------------------------------------------------------------------------------------------
+
+Primary Keys:-  4 
+
+| Strategy   | Description                                  |
+| ---------- | -------------------------------------------- |
+| `AUTO`     | Hibernate chooses the strategy automatically |
+| `IDENTITY` | DB auto-increment column                     |
+| `SEQUENCE` | Uses DB sequence (Oracle/Postgres)           |
+| `TABLE`    | Uses a separate table to generate IDs        |
+
+----------------------------------------------------------------------------------------------
+
+Embedded Objects  :-
+
+@Embeddable → Marks object to be embedded 
+
+@Embedded → Maps inside parent table
+
+
+🔹 1. @Embeddable
+
+@Embeddable is used on a class that you want to embed inside another entity.
+
+This class does not have its own table, its fields are stored in the parent entity's table.
+
+Key Points
+
+No @Id in embeddable class
+
+Used to group related fields together (like an object inside another object)
+
+Helps avoid repeating columns in multiple tables
+
+
+
+🔹 2. @Embedded
+
+@Embedded is used in the parent entity to embed the @Embeddable class.
+
+All the fields of the embeddable class are stored as columns in the parent table.
+
+
+4. Why use @Embeddable + @Embedded?
+
+Reusability: Address can be used in Employee, Customer, Supplier without redefining fields
+
+Cleaner code: Groups related fields into a single object
+
+Better design: Avoids table explosion for simple value objects
+
+
+
+==============================================================================================
+
+Fetch Types :-
+
+Fetch Type defines when related data is loaded from the database.
+
+There are two types:
+
+FetchType.LAZY
+
+FetchType.EAGER
+------------------------------------------------
+1️⃣ FetchType.LAZY (Load only when needed)
+Meaning
+
+👉 Related data is NOT loaded immediately
+👉 It is loaded only when you access it.
+
+Real-Time Example (Order API)
+
+Requirement:
+Load order details first.
+Load order items only if needed.
+----------------------------------------------
+2️⃣ FetchType.EAGER (Load immediately)
+Meaning
+
+👉 Related data is loaded instantly with parent entity
+
+Real-Time Example (User API)
+
+Requirement:
+Whenever user is loaded, profile must be loaded.
+-------------------------------------------------------
+
+ IMP:-
+ | Relationship  | Default Fetch |
+| ------------- | ------------- |
+| `@OneToOne`   | EAGER         |
+| `@ManyToOne`  | EAGER         |
+| `@OneToMany`  | LAZY          |
+| `@ManyToMany` | LAZY          |
+ 
+-============================================================================
+=============================================================================
+
+Cascade Types :-->
+
+👉 Cascade means:
+When you perform an operation on a parent entity, the same operation is automatically applied to its child entity.
+
+Real-Time Example
+
+Student → School (OneToOne)
+If you save Student, you may want to save School automatically.
+
+------------------------------
+Types of Cascade :-
+-----------------------------
+1️⃣ CascadeType.PERSIST
+
+✔ Saves child when parent is saved.@OneToOne(cascade = CascadeType.PERSIST)
+
+2️⃣ CascadeType.MERGE
+
+✔ Updates child when parent is updated.   @OneToOne(cascade = CascadeType.MERGE)
+
+3️⃣ CascadeType.REMOVE
+
+⚠ Deletes child when parent is deleted
+
+4️⃣ CascadeType.REFRESH
+
+✔ Reloads child data from database
+
+5️⃣ CascadeType.DETACH
+
+✔ Detaches child when parent is detached
+
+6️⃣ CascadeType.ALL
+
+✔ Applies ALL cascade operations
+
+-------------------------------------------------------
+| Scenario                        | Cascade        |
+| ------------------------------- | -------------- |
+| Parent controls child lifecycle | ALL            |
+| Save parent + child             | PERSIST        |
+| Update together                 | MERGE          |
+| Shared entities                 | ❌ REMOVE       |
+| ManyToMany                      | PERSIST, MERGE |
+
+
+======================================================================================
+======================================================================================
+Criteria API :-->
+
+Object-oriented, type-safe API to build queries dynamically.
+
+Works with Hibernate Session or JPA EntityManager.
+
+Can replace HQL or JPQL when queries are dynamic.
+
+
+1️. Main Components
+
+| Component                | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `CriteriaBuilder`        | Used to **construct queries, predicates, and expressions** |
+| `CriteriaQuery<T>`       | Represents the **query structure** for entity T            |
+| `Root<T>`                | Represents **FROM clause** (the main entity)               |
+| `Predicate`              | Represents **conditions (WHERE)**                          |
+| `Projection / Selection` | Represents **SELECT fields or aggregate functions**        |
+-------------------------------------------------------------------------------------------
+
+a )->CriteriaBuilder
+    CriteriaBuilder is a factory in Hibernate/JPA used to build dynamic, type-safe queries using Java instead of SQL/HQL.
+
+   🔹 Why use it?
+
+      Create dynamic WHERE conditions
+      Avoid SQL/HQL string errors
+      Good for search & filter APIs
+      
+      🔹 How to get it?
+       CriteriaBuilder cb = session.getCriteriaBuilder();
+
+       CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+	  
+	   
+b) 	CriteriaQuery :-
+
+	CriteriaQuery represents the SELECT query in Hibernate Criteria API.
+
+  👉 It defines:
+
+    What to select
+
+    From which entity
+
+    Where conditions
+
+    Order by
+
+c)   Root:-
+
+	Root<T> represents the main entity in the FROM clause of a Criteria API query.
+	What is Root used for?
+
+    With Root, you can:
+
+    Access entity columns
+
+    Apply conditions
+
+    Create joins
+  
+  
+  d ) Predicate:-
+  
+     Predicate represents a single condition in the WHERE clause of a Criteria API query.
+
+     👉 Simply: Predicate = condition
+     
+     What is Predicate used for?
+
+     WHERE conditions
+
+     AND / OR logic
+
+     Dynamic filters
+     
+     ===========================================================================================
+     ============================================================================================
+     
+     
+     Native SQL Query ::->>
+     
+      A Native SQL Query is a query written in database-specific SQL, executed directly by Hibernate/JPA.
+      You write pure SQL.
+      
+      Why use Native SQL?
+
+      Complex queries not possible in HQL / Criteria
+
+      Performance tuning
+
+      Database-specific features (CTE, window functions)
+
+      Legacy SQL reuse
+	   
+	   

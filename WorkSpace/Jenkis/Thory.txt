@@ -1,0 +1,17 @@
+1️⃣ What is Jenkins?
+
+Definition:
+Jenkins is an open-source automation server used to automate parts of software development, like building, testing, and deploying code.
+
+Key Points:
+
+Written in Java
+
+Runs on Windows, Linux, Mac, or Docker
+
+Has a web-based interface
+
+Extensible with hundreds of plugins
+
+Use Case:
+Imagine a team of developers pushing code to GitHub. Jenkins automatically builds the project, runs tests, and deploys the application—without manual intervention.

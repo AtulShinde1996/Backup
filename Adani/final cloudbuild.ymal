@@ -1,0 +1,202 @@
+steps:
+
+  # Step 0: Add service account from secrets
+  - name: "gcr.io/cloud-builders/docker"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        mkdir -p /workspace/secrets
+        echo "$$SERVICE_ACCOUNT" > /workspace/secrets/key.json
+    secretEnv: ["SERVICE_ACCOUNT"]
+    id: Key
+
+  # Step 1: Build the Docker image using secrets as build args
+  - name: "gcr.io/cloud-builders/docker"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        cp /workspace/secrets/key.json ./ \
+        && docker build -t asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-dev/saarthi-dev-image:$SHORT_SHA \
+        --build-arg DEV_APP_KEY=$$DEV_APP_KEY \
+        --build-arg CLOUDSQL_USERNAME=$$CLOUDSQL_USERNAME \
+        --build-arg CLOUDSQL_PASSWORD=$$CLOUDSQL_PASSWORD \
+        --build-arg CLOUDSQL_DB_NAME=$$CLOUDSQL_DB_NAME \
+        --build-arg CLOUDSQL_HOST=$$CLOUDSQL_HOST \
+        --build-arg CLOUD_DEPLOY_SECRET=$$CLOUD_DEPLOY_SECRET \
+        --build-arg CLOUD_PRIVATE_BUCKET=$$CLOUD_PRIVATE_BUCKET \
+        --build-arg CLOUD_MAIL_HOST=$$CLOUD_MAIL_HOST \
+        --build-arg CLOUD_MAIL_PORT=$$CLOUD_MAIL_PORT \
+        --build-arg CLOUD_MAIL_ENC_METHOD=$$CLOUD_MAIL_ENC_METHOD \
+        --build-arg CLOUD_MAIL_USERNAME=$$CLOUD_MAIL_USERNAME \
+        --build-arg CLOUD_MAIL_PASSWORD="\"$$CLOUD_MAIL_PASSWORD\"" \
+        -f ./Dockerfile ./
+    secretEnv:
+      - DEV_APP_KEY
+      - CLOUDSQL_USERNAME
+      - CLOUDSQL_PASSWORD
+      - CLOUDSQL_DB_NAME
+      - CLOUDSQL_HOST
+      - CLOUD_DEPLOY_SECRET
+      - CLOUD_PRIVATE_BUCKET
+      - CLOUD_MAIL_HOST
+      - CLOUD_MAIL_PORT
+      - CLOUD_MAIL_ENC_METHOD
+      - CLOUD_MAIL_USERNAME
+      - CLOUD_MAIL_PASSWORD
+    waitFor:
+      - Key
+    id: Build
+
+
+  # Step 2: Push the Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'push',
+        'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-dev/saarthi-dev-image:$SHORT_SHA'
+      ]
+    id: Push
+
+  # Step 3: Deploy the container to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      [
+        'run',
+        'deploy',
+        'dmz-saarthi-service-dev',
+        '--image',
+        'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-dev/saarthi-dev-image:$SHORT_SHA',
+        '--region',
+        'asia-south1',
+        '--platform',
+        'managed',
+        '--allow-unauthenticated',
+        '--quiet',
+        '--project',
+        'corp-services-dmz-saarthi-prod',
+        '--vpc-connector',
+        'projects/dmz-host-prj/locations/asia-south1/connectors/dmz-serverless-vpc-con',
+        '--vpc-egress',
+        'all'
+      ]
+    id: Deploy
+
+   # Step 4: Get the deployed URL of the Cloud Run service
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        SERVICE_URL=$$(gcloud run services describe dmz-saarthi-service-dev \
+          --platform=managed \
+          --region=asia-south1 \
+          --format='value(status.url)' \
+          --project=corp-services-dmz-saarthi-prod)
+        echo "$$SERVICE_URL" > /workspace/service_url.txt
+    waitFor:
+      - Build
+      - Push
+      - Deploy
+    id: Get-Service-URL
+
+  # Step 4.1: Clear the config cache
+  - name: "gcr.io/google-appengine/exec-wrapper"
+    entrypoint: "bash"
+    args:
+      - -c
+      - |
+        /buildstep/execute.sh \
+        -i asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-dev/saarthi-dev-image:$SHORT_SHA \
+        -- php /var/www/artisan config:clear
+    waitFor:
+      - Get-Service-URL
+    id: Config-Clear
+
+  # Step 5: Call the migration endpoint
+  - name: 'curlimages/curl'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        SERVICE_URL=$$(cat /workspace/service_url.txt)
+        echo "Calling $$SERVICE_URL/api/run-migration"
+        curl --fail "$$SERVICE_URL/api/run-migration" \
+          -H "X-Deploy-Token: $$CLOUD_DEPLOY_SECRET"
+    secretEnv:
+      - CLOUD_DEPLOY_SECRET
+    waitFor:
+      - Get-Service-URL
+      - Config-Clear
+    id: Run-Migrations
+
+  # Step 6: Call the seed endpoint
+  - name: 'curlimages/curl'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        SERVICE_URL=$$(cat /workspace/service_url.txt)
+        echo "Calling $$SERVICE_URL/api/run-seed"
+        curl --fail "$$SERVICE_URL/api/run-seed" \
+          -H "X-Deploy-Token: $$CLOUD_DEPLOY_SECRET"
+    secretEnv:
+      - CLOUD_DEPLOY_SECRET
+    waitFor:
+      - Run-Migrations
+    id: Run-Seed
+
+  # Step 7: Set the app URL
+  - name: 'curlimages/curl'
+    entrypoint: 'sh'
+    args:
+      - '-c'
+      - |
+        SERVICE_URL=$$(cat /workspace/service_url.txt)
+        curl -X POST "$$SERVICE_URL/api/set-app-url" \
+          -H "Content-Type: application/json" \
+          -H "X-Deploy-Token: $$CLOUD_DEPLOY_SECRET" \
+          -d "{\"url\": \"$$SERVICE_URL\"}"
+    secretEnv:
+      - CLOUD_DEPLOY_SECRET
+    waitFor:
+      - Run-Seed
+    id: Set-App-URL
+
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+images:
+  - 'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-dev/saarthi-dev-image:$SHORT_SHA'
+
+availableSecrets:
+  secretManager:
+    - versionName: projects/corp-services-saarthi-prod/secrets/DEV_APP_KEY/versions/latest
+      env: "DEV_APP_KEY"
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUDSQL_DB_NAME/versions/latest
+      env: "CLOUDSQL_DB_NAME"
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUDSQL_USERNAME/versions/latest
+      env: "CLOUDSQL_USERNAME"
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUDSQL_PASSWORD/versions/latest
+      env: "CLOUDSQL_PASSWORD"
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUDSQL_HOST/versions/latest
+      env: "CLOUDSQL_HOST"
+    - versionName: projects/corp-services-saarthi-prod/secrets/DEV_DEPLOY_SECRET/versions/latest
+      env: "CLOUD_DEPLOY_SECRET"
+    - versionName: projects/corp-services-saarthi-prod/secrets/SERVICE_ACCOUNT/versions/latest
+      env: "SERVICE_ACCOUNT"
+    - versionName: projects/corp-services-saarthi-prod/secrets/DEV_PRIVATE_BUCKET/versions/latest
+      env: CLOUD_PRIVATE_BUCKET
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUD_MAIL_HOST/versions/latest
+      env: CLOUD_MAIL_HOST
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUD_MAIL_PORT/versions/latest
+      env: CLOUD_MAIL_PORT
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUD_MAIL_ENC_METHOD/versions/latest
+      env: CLOUD_MAIL_ENC_METHOD
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUD_MAIL_USERNAME/versions/latest
+      env: CLOUD_MAIL_USERNAME
+    - versionName: projects/corp-services-saarthi-prod/secrets/CLOUD_MAIL_PASSWORD/versions/latest
+      env: CLOUD_MAIL_PASSWORD

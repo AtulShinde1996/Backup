@@ -1,0 +1,65 @@
+🔵 RandomAccessFile Class
+
+RandomAccessFile is a special I/O class in Java that allows you to
+ read and write data at any position in a file.
+Unlike FileInputStream or FileOutputStream,
+ you don’t have to read sequentially—you can jump to any location in the file.
+ 
+ ----------------------------------------------------------------------------------
+ 
+ 🎯 Key Features
+
+Read & Write in the same file
+Can open a file in:
+
+"r" → Read-only
+
+"rw" → Read and write
+
+Random access
+Can jump to any position using seek(long pos).
+
+Supports primitive types
+Methods like readInt(), readUTF(), writeInt(), writeUTF().
+
+Useful for large files
+Read only required parts without loading the whole file into memory.
+-------------------------------------------------------------------------------------
+
+🔹 Constructors
+
+RandomAccessFile(File file, String mode) --> r only read ||  rw -- read and write
+RandomAccessFile(String name, String mode)
+
+-----------------------------------------------------------------------------------
+| Method                                | Description                                |
+| ------------------------------------- | ------------------------------------------ |
+| `seek(long pos)`                      | Move file pointer to `pos` (0 = beginning) |
+| `getFilePointer()`                    | Returns current position of file pointer   |
+| `length()`                            | Returns total length of file               |
+| `read()`                              | Reads a single byte                        |
+| `read(byte[] b)`                      | Reads bytes into array                     |
+| `readInt(), readLong(), readUTF()`    | Reads primitives                           |
+| `write(int b)`                        | Writes a byte                              |
+| `write(byte[] b)`                     | Writes bytes from array                    |
+| `writeInt(), writeLong(), writeUTF()` | Writes primitives                          |
+| `close()`                             | Closes the file                            |
+------------------------------------------------------------------------------------------
+
+🔹 Use Cases
+
+Implementing database files
+
+Storing fixed-length records
+
+Updating specific record in a file
+
+Reading large log files efficiently
+
+Random-access binary files (images, data files)
+
+
+-----------------------------------------------------------------------------------
+
+
+

@@ -1,0 +1,66 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Student;
+
+@Service
+public class StudentService {
+//
+//	@Autowired
+//	StudentRepository studentRepository;
+	
+	@Autowired
+	SessionFactory sessionFactory;
+
+	public List<Student> getAllStudentdetails() {
+		 
+		try(Session session = sessionFactory.openSession();) {
+			// HQL query
+			String hql="From Student";
+			Query<Student> query = session.createQuery(hql, Student.class);
+			List<Student> resultList = query.getResultList();
+			return resultList;
+		} catch (HibernateException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			return List.of();
+		}
+		
+	}
+
+	public Long totalStudentCount() {
+		try(Session session=sessionFactory.openSession()){
+			String hql="select count(s) from Student s";
+			Query<Long> query = session.createQuery(hql,Long.class);
+			Long count = query.uniqueResult();
+			return count;
+		}catch(Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+	}
+	
+	public int updateStudent(int stuid,String name) {
+		try(Session session=sessionFactory.openSession()){
+			session.beginTransaction().begin();
+			String hql="Update Student s set s.stuName=:name where s.stuId=:id";
+			Query<Student> query = session.createQuery(hql,Student.class);
+			query.setParameter("name", name);
+			query.setParameter("id", stuid);
+			
+			int update = query.executeUpdate();
+			session.beginTransaction().commit();
+			return update;
+		}
+	}
+	
+	
+}

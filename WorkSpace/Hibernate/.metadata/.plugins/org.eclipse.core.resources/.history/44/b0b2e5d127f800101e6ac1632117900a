@@ -1,0 +1,37 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Student;
+
+@Service
+public class StudentService {
+//
+//	@Autowired
+//	StudentRepository studentRepository;
+	
+	@Autowired
+	SessionFactory sessionFactory;
+
+	public List<Student> getAllStudentdetails() {
+		Session session;
+		try {
+			session = sessionFactory.openSession();
+		} catch (HibernateException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		// HQL query
+		String hql="From Student";
+		Query<Student> query = session.createQuery(hql, Student.class);
+		List<Student> resultList = query.getResultList();
+		return resultList;
+	}
+}

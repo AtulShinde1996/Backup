@@ -1,0 +1,11 @@
+{
+  "BigQuery Schema": [
+    { "name": "latitude", "type": "FLOAT", "mode": "NULLABLE" },
+    { "name": "longitude", "type": "FLOAT", "mode": "NULLABLE" },
+    { "name": "timezone", "type": "STRING", "mode": "NULLABLE" },
+    { "name": "elevation", "type": "FLOAT", "mode": "NULLABLE" },
+    { "name": "timestamp", "type": "TIMESTAMP", "mode": "REQUIRED" },
+    { "name": "temperature_c", "type": "FLOAT", "mode": "NULLABLE" },
+    { "name": "ingestion_date", "type": "DATE", "mode": "REQUIRED" }
+  ]
+}

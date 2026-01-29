@@ -1,0 +1,20 @@
+package Real_Time_Order_Processing_Queue;
+
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.LinkedBlockingQueue;
+
+public class OrderManagement {
+
+	
+	public static void main(String[] args) throws InterruptedException {
+		BlockingQueue<Order> queue = new LinkedBlockingQueue<>();
+		CountDownLatch latch=new CountDownLatch(1);
+		Thread producer=new Thread(()->{
+			new OrderProducer(queue, 20, latch);
+		});
+		producer.start();
+		latch.await();
+	}
+}

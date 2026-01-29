@@ -1,0 +1,56 @@
+✅ User Story 1 — Multi-Threaded Log File Processor
+User Story
+
+As a System Admin,
+I want the application to process large log files using multiple threads,
+so that the log analysis becomes faster and does not block the main application.
+
+Acceptance Criteria
+
+The system must read a large log file (500MB – 2GB).
+
+The file should be split into chunks, and each chunk must be processed by a separate thread.
+
+Each thread should count:
+
+number of INFO logs
+
+number of WARN logs
+
+number of ERROR logs
+
+Once all threads finish, the main thread should merge counts and show results.
+
+No thread should block another thread unnecessarily.
+
+Application must handle:
+
+File Not Found
+
+IO Exceptions
+
+Thread interruption
+
+Total processing time must be faster than single-threaded processing.
+
+Technical Tasks
+
+ Read file using RandomAccessFile or FileChannel
+
+ Split file into N equal chunks
+
+ Create a WorkerThread class implementing Runnable
+
+ Each thread processes its chunk using ByteBuffer
+
+ Use ExecutorService
+
+ Combine results using Future + Callable
+
+ Log output summary
+
+Example Output
+INFO: 32041
+WARN: 9804
+ERROR: 2093
+Total Time: 3.4 seconds

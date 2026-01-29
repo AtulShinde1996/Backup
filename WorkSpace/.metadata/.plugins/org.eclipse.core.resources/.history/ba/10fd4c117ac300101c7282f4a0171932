@@ -1,0 +1,31 @@
+package Real_Time_Order_Processing_Queue;
+
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
+
+
+public class OrderProcessor implements Runnable{
+//	private final BlockingQueue<Order> queue;
+	private final CountDownLatch latch;
+	
+	public OrderProcessor(CountDownLatch latch) {
+		super();
+		
+		this.latch = latch;
+	}
+
+	@Override
+	public void run() {
+		try {
+			
+			queue.forEach(s->{);
+//			Order order = queue.take();
+//			System.out.println(Thread.currentThread().getName()+"| order-"+order.getOrderId()+" - is proceassing....");
+//			Thread.sleep(500);
+			System.out.println();
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+	}
+
+}

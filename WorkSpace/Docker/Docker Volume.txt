@@ -1,0 +1,26 @@
+Docker Volume
+
+------------------------------------------------------------------------------------------------------
+docker build -t springbootappusevolume .
+
+
+docker run \
+  --name spring-app-tset-dockervolume \
+  --network my-net \
+  -v /mnt/d/WorkSpace/DockerVolumeTest/configs/application.properties:/config/application.properties \
+  -p 9090:9095 \
+  springbootappusevolume \
+  --spring.config.location=file:/config/application.properties
+
+
+
+ERROR   ----->
+
+		data base not connect .i am tring to run both container in same network but its not working
+
+
+------------------------------------------------------------------------------------------------------------
+
+
+
+

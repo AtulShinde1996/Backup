@@ -1,0 +1,5 @@
+package com.argo.entity;
+
+public class User {
+
+}

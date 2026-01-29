@@ -1,0 +1,40 @@
+steps:
+  # Step 1: Build Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'build',
+        '-t',
+        'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-staging/saarthi-stag-image:$SHORT_SHA',
+        '.'
+      ]
+
+  # Step 2: Push Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      [
+        'push',
+        'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-staging/saarthi-stag-image:$SHORT_SHA'
+      ]
+
+  # Step 3: Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: gcloud
+    args:
+      [
+        'run',
+        'deploy',
+        'dmz-saarthi-service',
+        '--image',
+        'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-staging/saarthi-stag-image:$SHORT_SHA',
+        '--region',
+        'asia-south1',
+        '--platform',
+        'managed',
+        '--allow-unauthenticated',
+        '--quiet'
+      ]
+
+
+images:
+  - 'asia-south1-docker.pkg.dev/corp-services-dmz-saarthi-prod/saarthi-staging/saarthi-stag-image:$SHORT_SHA'

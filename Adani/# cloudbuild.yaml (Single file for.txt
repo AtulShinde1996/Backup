@@ -1,0 +1,80 @@
+# cloudbuild.yaml (Single file for all environments)
+
+steps:
+  # Step 1: Build the Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA', '.']
+    id: 'Build Docker Image'
+
+  # Step 2: Push the Docker image to Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA']
+    id: 'Push Docker Image'
+
+  # Step 3: Run Unit and Integration Tests (optional, but highly recommended)
+  # Replace with your actual test commands
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['run', 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA', '/app/run_tests.sh'] # Assuming tests are part of your image
+    id: 'Run Tests'
+    waitFor: ['Push Docker Image'] # Ensure image is pushed before testing
+    # Entrypoint to run tests, assuming your Dockerfile sets a default CMD or ENTRYPOINT for the app
+    # You might need a specific entrypoint or command to run tests within the container
+    # Or, if tests are separate, use a different builder for your test runner (e.g., 'gcr.io/cloud-builders/npm' for Node.js)
+
+images:
+  - 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA'
+
+# ----------------------------------------------------------------------
+# Deployment Stages (using the SAME artifact)
+# These steps are often conditional or triggered by separate CI/CD pipelines
+# The key is to re-use the image built above.
+# ----------------------------------------------------------------------
+
+# Example for Dev Deployment (triggered by specific branch or manual approval)
+# This part might be in a separate Cloud Build trigger or pipeline,
+# but it consumes the image from the 'images' output or uses the $COMMIT_SHA.
+# For simplicity, I'm showing it here, but typically, Dev/SIT/Prod deployments
+# are separate triggers or stages orchestrated by a CD tool.
+
+# Option 1: Deploy to Dev (usually automatic after successful build)
+# This step would deploy the image to the 'dev' Cloud Run service.
+# Environment variables would be set here.
+# - name: 'gcr.io/cloud-builders/gcloud'
+#   args: [
+#     'run', 'deploy', 'my-service-dev',
+#     '--image', 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA',
+#     '--region', 'europe-west1',
+#     '--platform', 'managed',
+#     '--allow-unauthenticated', # Adjust as needed
+#     '--set-env-vars', 'ENV=development,DB_HOST=dev-db.example.com' # Environment-specific vars
+#   ]
+#   id: 'Deploy to Dev'
+#   waitFor: ['Run Tests'] # Deploy only after tests pass
+
+# Option 2: Deploy to SIT (usually manual trigger or after Dev approval)
+# This would be a separate Cloud Build trigger for SIT, using the same image.
+# - name: 'gcr.io/cloud-builders/gcloud'
+#   args: [
+#     'run', 'deploy', 'my-service-sit',
+#     '--image', 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA', # SAME IMAGE
+#     '--region', 'europe-west1',
+#     '--platform', 'managed',
+#     '--no-allow-unauthenticated', # Example: SIT might require auth
+#     '--set-env-vars', 'ENV=sit,DB_HOST=sit-db.example.com'
+#   ]
+#   id: 'Deploy to SIT'
+#   waitFor: ['Deploy to Dev'] # Or an explicit manual approval step
+
+# Option 3: Deploy to Prod (highly controlled, manual trigger, possibly after UAT)
+# This would be a separate Cloud Build trigger for Prod, using the same image.
+# - name: 'gcr.io/cloud-builders/gcloud'
+#   args: [
+#     'run', 'deploy', 'my-service-prod',
+#     '--image', 'europe-west1-docker.pkg.dev/$PROJECT_ID/my-app-repo/my-service:$COMMIT_SHA', # SAME IMAGE
+#     '--region', 'europe-west1',
+#     '--platform', 'managed',
+#     '--no-allow-unauthenticated', # Prod should almost always require auth
+#     '--set-env-vars', 'ENV=production,DB_HOST=prod-db.example.com'
+#   ]
+#   id: 'Deploy to Prod'
+#   waitFor: ['Deploy to SIT'] # Or an explicit manual approval step

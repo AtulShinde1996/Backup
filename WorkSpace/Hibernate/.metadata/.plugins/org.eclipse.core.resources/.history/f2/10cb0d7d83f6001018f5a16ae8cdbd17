@@ -1,0 +1,27 @@
+package com.example.demo.config;
+
+
+
+import org.hibernate.SessionFactory;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import jakarta.persistence.EntityManagerFactory;
+
+@Configuration
+public class HibernateConfig {
+
+	    private EntityManagerFactory entityManagerFactory;
+
+	   
+	    public HibernateConfig(EntityManagerFactory entityManagerFactory) {
+			super();
+			this.entityManagerFactory = entityManagerFactory;
+		}
+
+
+		@Bean
+	    public SessionFactory sessionFactory() {
+	        return entityManagerFactory.unwrap(SessionFactory.class);
+	    }
+}

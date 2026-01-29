@@ -1,0 +1,74 @@
+package Interview_Code;
+
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class Challenging extends Employee {
+	
+	List<Employee> employees = m();
+
+	/*
+	 * Write a program to merge two sorted lists using streams.
+	 */
+
+	void m1() {
+		List<Integer> list1 = Arrays.asList(12, 13, 14, 15, 17);
+		List<Integer> list2 = Arrays.asList(10, 11, 14, 19, 20);
+
+		List<Integer> collect = Stream.concat(list1.stream(), list2.stream()).collect(Collectors.toList());
+		System.out.println(collect);
+
+	}
+
+	/*
+	 * Find the highest paid employee in each department.
+	 */
+	void m2() {
+		List<Employee> list = m();
+		Map<String, Optional<Employee>> collect = list.stream().collect(Collectors.groupingBy(Employee::getDepartment
+				,Collectors.maxBy(Comparator.comparingDouble(Employee::getSalary))));
+		collect.forEach((k,v)->{
+			if(v.isPresent()) {
+				Employee employee = v.get();
+				System.out.println(k+":"+employee.getName());
+			}
+		});
+	}
+
+	/*
+	 * Find employees who joined after a specific date using streams.
+	  */
+	
+	void m4(List<Employee> employees) {
+		List<Employee> collect = employees.stream().filter(s->s.getYearOfJoining()>2015).collect(Collectors.toList());
+	}
+	
+	/*
+	 * Use reduce() to find the longest string in a list.
+	 */
+	void m5() {
+		List<String>list=Arrays.asList("java","python","reactjs","AIML","GoogleCloud");
+		String logestString = list.stream().reduce((a, b) -> a.length() >= b.length() ? a : b).orElse("");
+		System.out.println(logestString);
+	}
+	
+	/*
+	 * Convert an array to a stream and process it.
+	 */
+	
+	 /* Convert a list of objects to another list (DTO conversion) using streams.
+	 * 
+	 * Convert map values to a list using stream.
+	 * 
+	 * Implement a custom functional interface and use lambda to execute it.
+	 * 
+	 * Handle Optional without using isPresent() (only functional).
+	 * 
+	 * Create a stream from a file and count the number of lines.
+	 */
+}

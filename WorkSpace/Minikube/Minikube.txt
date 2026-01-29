@@ -1,0 +1,50 @@
+Minikube deployment
+
+======================================================
+
+deployment command
+minikube start --driver=docker 
+
+minikube image load <imageName>:<tag>    --> local docker image load to minikube envorment
+
+
+kubectl create deployment <deploymentName> --image=<imageName>:<tag>       --> deployment on pod in worker node
+
+kubectl expose deployment <deploymentName> --type=NodePort --port=8080    --port expose/set
+
+
+kubectl port-forward service/<deploymentName> 7080:8080      ---> access the application on localhost
+
+
+--------------------------------------------------------------
+check logs
+
+kubectl get pods
+
+
+kubectl logs -f <pod-name>
+
+
+
+------------------------------------------------------REStart pod
+
+kubectl rollout restart deployment <deploymentName>
+
+
+-- scale no of pod
+kubectl scale  deployment <deploymentName> --replicas=1/2/3/4/
+
+
+--delete pod
+kubectl delete deployment <deploymentName>
+
+-------------------------------------------------
+Basic command
+
+minikube dashboard    ---->asscess the dashboard
+
+minikube stop    ----stop local clastur
+
+minikube delete     --- delete cluster
+
+

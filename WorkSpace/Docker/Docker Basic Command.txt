@@ -1,0 +1,15 @@
+Docker Basic Command
+
+image build  -> docker build -t <imagename> : <tag>
+list of images -> docker images
+pull images   ->  docker pull <images Name>
+push image    ->  docker push <repo/imagename>
+
+
+
+atulshinde@ATG-LAP-00125:/mnt/d/WorkSpace/CodeConnectWithContaner$ docker run -d \
+> --network my-network \
+> -p 8080:880 \
+> --name bootappcontainer-connect-mysqlcontainer \
+> bootapp-with-docker-network 
+

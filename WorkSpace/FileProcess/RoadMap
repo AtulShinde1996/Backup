@@ -1,0 +1,154 @@
+📌 Java File Handling Roadmap
+🟢 Level 1 — Basics
+
+✔ Understand what is File I/O
+✔ Learn File class (java.io.File)
+
+📌 Topics:
+
+Create file
+
+Check file exists
+
+Read file properties (name, size, path)
+
+Delete file
+
+Create folder (directory)
+
+🎯 Practice:
+
+Create a file if it doesn't exist
+
+Rename a file
+
+Check permissions (read/write)
+
+🔵 Level 2 — Reading & Writing Text Files
+
+✔ Learn common classes for text data
+
+📌 Topics:
+
+Topic	Class
+Writing	FileWriter, BufferedWriter, PrintWriter
+Reading	FileReader, BufferedReader
+
+🎯 Practice Tasks:
+
+Write user input to file
+
+Read and print file content
+
+Append data to file
+
+Count number of lines in file
+ly)
+
+🎯 Practice:
+
+Read file content in one line
+
+Copy file from one folder to another
+
+Delete all .txt files in a folder
+
+🟣 Level 3 — Modern NIO.2 API (Recommended in Projects)
+
+✔ java.nio.file package
+✔ Work with Path instead of File class
+
+📌 Topics:
+
+Files.readString(), writeString()
+
+Files.copy(), move(), delete()
+
+Files.exists(), size()
+
+Working with directories
+
+File walking (list files recursive
+🔴 Level 4 — Binary File Handling
+
+✔ When data is not text (images, audio, custom objects)
+
+📌 Topics:
+
+FileInputStream / FileOutputStream
+
+Buffered streams for performance
+
+Byte arrays
+
+🎯 Practice:
+
+Copy an image file
+
+Convert text to bytes and write
+
+🟡 Level 5 — Serialization (Object Store in File)
+
+✔ Store Java objects in file (and read back)
+
+📌 Topics:
+
+Serializable interface
+
+ObjectOutputStream / ObjectInputStream
+
+🎯 Practice:
+
+Write List<Student> to a file
+
+Read objects back and display
+
+🟤 Level 6 — RandomAccessFile
+
+✔ Useful for logs, searching, editing specific position inside file
+
+📌 Topics:
+
+seek()
+
+read/write from specific byte location
+
+🎯 Practice:
+
+Update file content in middle
+
+Read chunk without entire loading
+
+⚫ Level 7 — Channels & Buffers (High Performance NIO)
+
+✔ For large files, network, servers
+
+📌 Topics:
+
+FileChannel
+
+ByteBuffer
+
+Transfer data between channels (zero-copy)
+
+🎯 Practice:
+
+Most efficient file copy program
+
+🟠 Level 8 — Advanced & Real-Time Project Skills
+
+📌 Topics:
+
+Logging using files
+
+File watchers (track live file changes)
+
+Memory-mapped files
+
+CSV, JSON, XML file processing
+
+🎯 Mini Projects:
+1️⃣ Student Records Manager
+2️⃣ File Backup Tool
+3️⃣ To-do App using file storage
+4️⃣ Large log analyser tool

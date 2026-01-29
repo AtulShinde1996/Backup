@@ -1,0 +1,6 @@
+spring.application.name=CRUD
+server.port=9090
+
+# database conncontion
+
+

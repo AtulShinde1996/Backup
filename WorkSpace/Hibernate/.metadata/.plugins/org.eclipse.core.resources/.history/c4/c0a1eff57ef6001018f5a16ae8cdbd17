@@ -1,0 +1,15 @@
+package com.example.demo.entity;
+
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.EmbeddedId;
+
+@Embeddable
+public class Address {
+
+	@EmbeddedId
+	private int pincode;
+	private String tempAddress;
+	private String permanentAddress;
+	
+	
+}

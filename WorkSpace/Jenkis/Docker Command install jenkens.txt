@@ -1,0 +1,76 @@
+Jenkins Run on Docker---
+
+docker run \
+  --name jenkins-blueocean \
+  --restart=on-failure \
+  --detach \
+  --network jenkins \
+  --env DOCKER_HOST=tcp://docker:2376 \
+  --env DOCKER_CERT_PATH=/certs/client \
+  --env DOCKER_TLS_VERIFY=1 \
+  --publish 8080:8080 \
+  --publish 50000:50000 \
+  --volume jenkins-data:/var/jenkins_home \
+  --volume jenkins-docker-certs:/certs/client:ro \
+  myjenkins-blueocean:2.528.3-1
+
+
+----------------------------------------------------------------
+
+
+🐳 docker run
+
+Starts a new Docker container.
+
+🔹 --name jenkins-blueocean
+
+Gives the container a name: jenkins-blueocean.
+
+🔹 --restart=on-failure
+
+Automatically restarts Jenkins only if it crashes.
+
+🔹 --detach
+
+Runs the container in the background.
+
+🔹 --network jenkins
+
+Connects Jenkins to a Docker network named jenkins
+(used to communicate with other containers like Docker daemon).
+
+🔹 Docker inside Docker settings
+--env DOCKER_HOST=tcp://docker:2376
+--env DOCKER_CERT_PATH=/certs/client
+--env DOCKER_TLS_VERIFY=1
+
+
+These allow Jenkins to run Docker commands securely (build images, run containers) using TLS.
+
+🔹 Port Mapping
+--publish 8080:8080
+
+
+Access Jenkins UI at 👉 http://localhost:8080
+
+--publish 50000:50000
+
+
+Used for Jenkins agent (slave) communication.
+
+🔹 Volume Mounts
+--volume jenkins-data:/var/jenkins_home
+
+
+Persists Jenkins data (jobs, plugins, configs).
+
+--volume jenkins-docker-certs:/certs/client:ro
+
+
+Mounts Docker TLS certificates (read-only) for secure Docker access.
+
+🔹 Image Used
+myjenkins-blueocean:2.528.3-1
+
+
+Custom Jenkins image with Blue Ocean UI and Jenkins version 2.528.3.

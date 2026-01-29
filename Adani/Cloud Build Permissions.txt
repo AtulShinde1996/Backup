@@ -1,0 +1,7 @@
+Troubleshooting info:
+  Principal: gcpl205533@adani.com
+  Resource: corp-services-dmz-saarthi-prod
+  Troubleshooting URL: console.cloud.google.com/iam-admin/troubleshooter;permissions=cloudbuild.builds.create;principal=gcpl205533@adani.com;resources=%2F%2Fcloudresourcemanager.googleapis.com%2Fprojects%2Fcorp-services-dmz-saarthi-prod/result
+
+Missing permissions:
+  cloudbuild.builds.create

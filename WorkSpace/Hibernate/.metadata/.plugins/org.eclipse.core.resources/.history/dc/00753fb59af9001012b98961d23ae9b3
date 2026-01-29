@@ -1,0 +1,39 @@
+package com.example.demo.service;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
+import com.example.demo.entity.Product;
+
+import jakarta.validation.Valid;
+
+@Repository
+public class ProductServiceImpl implements ProductService{
+
+	private final SessionFactory sessionFactory;
+	
+	
+	public ProductServiceImpl(SessionFactory sessionFactory) {
+		super();
+		this.sessionFactory = sessionFactory;
+	}
+
+	// using hql
+	@Override
+	public Product addProduct(@Valid Product product) {
+		try{
+			Session session=sessionFactory.openSession();
+			Transaction txn = session.beginTransaction();
+			Product p=new Product();
+			p.setName(product.getName());
+			p.setPrice(product.getPrice());
+			session.save(p);
+		}catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return null;
+	}
+
+}

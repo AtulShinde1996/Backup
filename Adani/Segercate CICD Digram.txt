@@ -1,0 +1,25 @@
+                        ┌──────────────────────────────┐
+                        │     Source Repository        │
+                        │ (dev, uat, prod branches)     │
+                        └────────────┬─────────────────┘
+                                     │
+         ┌──────────────────────────┼──────────────────────────┐
+         │                          │                          │
+         ▼                          ▼                          ▼
+ ┌───────────────┐          ┌───────────────┐          ┌───────────────┐
+ │ Cloud Build   │          │ Cloud Build   │          │ Cloud Build   │
+ │ Trigger (dev) │          │ Trigger (uat) │          │ Trigger (prod)│
+ └────┬──────────┘          └────┬──────────┘          └────┬──────────┘
+      │                           │                           │
+      ▼                           ▼                           ▼
+┌─────────────┐           ┌─────────────┐           ┌─────────────┐
+│ Build & Push│           │ Build & Push│           │ Build & Push│
+│ to Artifact │           │ to Artifact │           │ to Artifact │
+│ Registry (dev)│         │ Registry (uat)│         │ Registry (prod)│
+└────┬────────┘           └────┬────────┘           └────┬────────┘
+     │                         │                         │
+     ▼                         ▼                         ▼
+┌────────────┐         ┌────────────┐         ┌────────────┐
+│ Cloud Run  │         │ Cloud Run  │         │ Cloud Run  │
+│ (dev app)  │         │ (uat app)  │         │ (prod app) │
+└────────────┘         └────────────┘         └────────────┘

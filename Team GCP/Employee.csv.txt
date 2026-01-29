@@ -1,0 +1,52 @@
+POST /v1b3/projects/rate-limiter-api-484305/locations/asia-south2/templates:launch?gcsPath=gs://dataflow-templates-asia-south2/latest/GCS_Text_to_BigQuery
+{
+    "jobName": "employee-data-load-test-2",
+    "environment": {
+        "bypassTempDirValidation": false,
+        "tempLocation": "gs://bkt-dataflow-matadata/temp/",
+        "ipConfiguration": "WORKER_IP_UNSPECIFIED",
+        "enableStreamingEngine": false,
+        "additionalExperiments": [],
+        "additionalUserLabels": {}
+    },
+    "parameters": {
+        "inputFilePattern": "gs://bkt-ratelimit-service/Employee.csv",
+        "JSONPath": "gs://bkt-dataflow-matadata/bq.json",
+        "outputTable": "rate-limiter-api-484305:employee_data.Employee",
+        "bigQueryLoadingTemporaryDirectory": "gs://bkt-dataflow-matadata",
+        "javascriptTextTransformGcsPath": "gs://bkt-dataflow-matadata/udf.js",
+        "javascriptTextTransformFunctionName": "transform"
+    }
+}
+
+
+
+
+
+Trigger name
+trigger-byb8ajad
+Trigger type
+Google sources
+Event provider
+Cloud Storage
+Event type
+google.cloud.storage.object.v1.finalized
+Event data content type
+application/json
+Bucket
+bkt-ratelimit-service
+Google Cloud Storage bucket to subscribe to
+Region
+Region is selected based on the selected Cloud Storage bucket
+The event source region you picked is different from your destination region. By picking this option, you acknowledge that your event data may be moved across regions.
+Cloud Pub/Sub needs the role roles/iam.serviceAccountTokenCreator granted to service account service-222795738128@gcp-sa-pubsub.iam.gserviceaccount.com on this project to create identity tokens. You can change this later.
+ 
+Service account
+Default compute service account
+Identity to be used by the created Eventarc trigger.
+Service URL path
+/
+e.g. /route, /route/subroute?param=1
+
+Labels
+To organize your project, add arbitrary labels as key/value pairs to your resources. Use labels to indicate different environments, services, teams and so on.

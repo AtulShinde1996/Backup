@@ -1,0 +1,82 @@
+Common Classes
+Class	             Description
+
+FileWriter	         Basic class to write characters to a file. Can overwrite or append.
+BufferedWriter	     Wraps a FileWriter to provide buffering, improving performance.
+PrintWriter	         Provides convenient methods like println(), printf().
+
+
+==========================================================================================
+
+🔹 FileWriter Class Overview
+
+Package: java.io
+
+Superclass: OutputStreamWriter → Writer
+
+Purpose: To write character data to files. It handles text (not binary).
+
+File Handling: Can create a new file if it doesn’t exist, or overwrite/append existing files.
+---------------------------------------------------------------------------------------------------
+
+| Constructor                                   | Description                                                                             |
+| --------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `FileWriter(String fileName)`                 | Writes to the file specified by `fileName`. **Overwrites** the file if it exists.       |
+| `FileWriter(String fileName, boolean append)` | Writes to the file; if `append = true`, **appends** to the file instead of overwriting. |
+| `FileWriter(File file)`                       | Writes to a `File` object. **Overwrites** by default.                                   |
+| `FileWriter(File file, boolean append)`       | Writes to a `File` object. **Append mode optional**.      
+
+-------------------------------------------------------------------------------------------------------------------------------------------                              |
+
+| Method                                | Description                                                          |
+| ------------------------------------- | -------------------------------------------------------------------- |
+| `write(int c)`                        | Writes a **single character** (int represents a Unicode code point). |
+| `write(char[] cbuf)`                  | Writes an **array of characters**.                                   |
+| `write(String str)`                   | Writes a **string**.                                                 |
+| `write(String str, int off, int len)` | Writes a **substring** from offset `off` of length `len`.            |
+| `flush()`                             | Flushes the stream, forcing any buffered output to the file.         |
+| `close()`                             | Closes the file and **releases resources**.                          |
+
+=====================================================================================================================================================
+=====================================================================================================================================================
+
+
+
+
+🔹 BufferedWriter Class
+
+Package: java.io
+Superclass: Writer
+Implements: Closeable, Flushable
+---------------------------------------------------------------------------------------------------------------------
+BufferedWriter is a character output stream that buffers characters to provide efficient writing of text to a file or another character output stream. It reduces the number of I/O operations, making file writing faster than using FileWriter alone.
+
+1️⃣ Key Features
+
+Buffers output to improve performance.
+
+Can write text line by line.
+
+Supports newLine() method to insert system-dependent line separators.
+
+Works well with FileWriter or any other Writer.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Constructor                          | Description                                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `BufferedWriter(Writer out)`         | Wraps another `Writer` like `FileWriter`. Uses default buffer size (usually 8192 chars). |
+| `BufferedWriter(Writer out, int sz)` | Wraps another `Writer` with a custom buffer size `sz`.                                   |
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+| Method               | Description                                                                     |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `write(String s)`    | Writes a string to the buffer.                                                  |
+| `write(int c)`       | Writes a single character.                                                      |
+| `write(char[] cbuf)` | Writes an array of characters.                                                  |
+| `newLine()`          | Inserts a line separator (platform-independent).                                |
+| `flush()`            | Forces any buffered output to be written to the underlying stream.              |
+| `close()`            | Closes the stream and releases resources. Automatically flushes before closing. |
+------------------------------------------------------------------------------------------------------------------------------------------
+=====================================================================================================================================================
+============================================================================================================================================
+
+

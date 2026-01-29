@@ -1,0 +1,44 @@
+2️⃣ Reading Text Files in Java
+Common Classes
+Class	                 Description
+
+FileReader	             Basic class to read characters from a file.
+BufferedReader	         Wraps FileReader to read lines efficiently with readLine().
+=========================================================================================
+
+
+📘 FileReader Class – Complete Details
+
+FileReader is a Java class used to read text files.
+It reads characters from a file (NOT binary data).
+
+🔹 Package
+java.io.FileReader
+
+🔹 Purpose
+
+FileReader is a convenience class for:
+
+Reading character files
+
+Automatically converting bytes → characters using default charset (UTF-8 on most systems)
+
+If you want to read large files or efficiently, you usually wrap it using BufferedReader.
+--------------------------------------------------------------------------------------------------
+
+| Constructor                     | Description                                   |
+| ------------------------------- | --------------------------------------------- |
+| `FileReader(String fileName)`   | Reads a file using a file path (`String`).    |
+| `FileReader(File file)`         | Reads from a `File` object.                   |
+| `FileReader(FileDescriptor fd)` | Reads from a `FileDescriptor` (advanced use). |
+
+-------------------------------------------------------------------------------------------------------------
+
+| Method                                    | Description                                          |
+| ----------------------------------------- | ---------------------------------------------------- |
+| `int read()`                              | Reads **one character** (returns -1 if end of file). |
+| `int read(char[] cbuf)`                   | Reads multiple characters into a char array.         |
+| `int read(char[] cbuf, int off, int len)` | Reads characters into part of an array.              |
+| `void close()`                            | Closes the reader (important!).                      |
+-----------------------------------------------------------------------------------------------------------
+

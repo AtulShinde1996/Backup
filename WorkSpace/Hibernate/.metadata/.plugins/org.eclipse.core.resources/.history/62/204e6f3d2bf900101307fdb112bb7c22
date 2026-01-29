@@ -1,0 +1,26 @@
+package com.example.demo.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.Client;
+import com.example.demo.repository.ClientRepo;
+
+@Service
+public class ClientService {
+
+	@Autowired
+	ClientRepo repo;
+
+	public Client createClient(Client client) {
+		
+		return null;
+	}
+
+	public List<Client> createClient(List<Client> client) {
+		
+		return null;
+	}
+}

@@ -1,0 +1,103 @@
+package com.example.demo.service;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.hibernate.query.Query;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.demo.entity.School;
+import com.example.demo.entity.Student;
+
+@Service
+public class StudentService {
+
+    private final CustomerService customerService;
+//
+//	@Autowired
+//	StudentRepository studentRepository;
+	
+	@Autowired
+	SessionFactory sessionFactory;
+
+    StudentService(CustomerService customerService) {
+        this.customerService = customerService;
+    }
+
+	public List<Student> getAllStudentdetails() {
+		 
+		try(Session session = sessionFactory.openSession();) {
+			// HQL query
+			String hql="From Student";
+			Query<Student> query = session.createQuery(hql, Student.class);
+			List<Student> resultList = query.getResultList();
+			return resultList;
+		} catch (HibernateException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			return List.of();
+		}
+		
+	}
+
+	public Long totalStudentCount() {
+		try(Session session=sessionFactory.openSession()){
+			String hql="select count(s) from Student s";
+			Query<Long> query = session.createQuery(hql,Long.class);
+			Long count = query.uniqueResult();
+			return count;
+		}catch(Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+	}
+	
+	public int updateStudent(int stuid,String name) {
+		try(Session session=sessionFactory.openSession()){
+			Transaction txn = session.beginTransaction();
+			String hql="Update Student s set s.stuName=:name where s.stuId=:id";
+			Query<Student> query = session.createQuery(hql);
+			query.setParameter("name", name);
+			query.setParameter("id", stuid);
+			
+			int updateRows = query.executeUpdate();
+			txn.commit();
+			return updateRows;
+		}catch (Exception e) {
+			System.out.println(e.getMessage());
+		return 0;
+		}
+	}
+	
+	//INNER JOIN (Get students with schools)
+	
+	public Map<String, String> usingJoin(){
+		
+		Transaction txn=null;
+		try(Session session=sessionFactory.openSession()){
+			 txn = session.beginTransaction();
+			String hql="select s.stuName,sc.schoolName From Student "+
+			 "INNER join School sc";
+			 Query<Object[]> query = session.createQuery(hql,Object[].class);
+			 List<Object[]> resultList = query.getResultList();
+			 Map<String, String>map=new HashMap<>();
+			 for(Object []obj:resultList) {
+				 map.put(obj[0].toString(), obj[1].toString());
+			 }
+			 txn.commit();
+			return map;
+		}catch(Exception e) {
+			if(txn!=null) {
+				txn.rollback();
+			}
+			return null;
+		}
+	}
+	
+}
